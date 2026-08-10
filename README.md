@@ -24,85 +24,70 @@ I am committed to leveraging my skills and knowledge to drive innovation and exc
 <tr>
 <td colspan="3" width="50%" valign="top" align="center">
 
-<a href="https://trackaru.com"><img src="https://img.shields.io/badge/Trackaru-3B82F6?style=flat&logo=googlecalendar&logoColor=white" alt="Trackaru" /></a>
+<img src="https://img.shields.io/badge/Trackaru-3B82F6?style=flat&logo=googlecalendar&logoColor=white" alt="Trackaru" />
 
 Every subscription in one place — never miss a payment.
-
-<a href="https://trackaru.com"><code>trackaru.com&nbsp;↗</code></a>
 
 </td>
 <td colspan="3" width="50%" valign="top" align="center">
 
-<a href="https://everest.trovaru.com"><img src="https://img.shields.io/badge/Trovaru-059669?style=flat&logo=rubyonrails&logoColor=white" alt="Trovaru" /></a>
+<img src="https://img.shields.io/badge/Trovaru-059669?style=flat&logo=rubyonrails&logoColor=white" alt="Trovaru" />
 
 Domain & SSL ops across every registrar, one dashboard.
 
-<a href="https://everest.trovaru.com"><code>everest.trovaru.com&nbsp;↗</code></a>
-
 </td>
 </tr>
 <tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
-<a href="https://linkaru.com"><img src="https://img.shields.io/badge/Linkaru-D97706?style=flat&logo=typescript&logoColor=white" alt="Linkaru" /></a>
+<img src="https://img.shields.io/badge/Linkaru-D97706?style=flat&logo=typescript&logoColor=white" alt="Linkaru" />
 
 Short links, analytics, and QR codes.
 
-<a href="https://linkaru.com"><code>linkaru.com&nbsp;↗</code></a>
-
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
 
-<a href="https://keeparu.byaru.com"><img src="https://img.shields.io/badge/Keeparu-E11D48?style=flat&logo=rubyonrails&logoColor=white" alt="Keeparu" /></a>
+<img src="https://img.shields.io/badge/Keeparu-E11D48?style=flat&logo=rubyonrails&logoColor=white" alt="Keeparu" />
 
 A private writing vault — publish an entry when you choose.
 
-<a href="https://keeparu.byaru.com"><code>keeparu.byaru.com&nbsp;↗</code></a>
-
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
 
-<a href="https://linkart.byaru.com"><img src="https://img.shields.io/badge/Linkart-7C3AED?style=flat&logo=rubyonrails&logoColor=white" alt="Linkart" /></a>
+<img src="https://img.shields.io/badge/Linkart-7C3AED?style=flat&logo=rubyonrails&logoColor=white" alt="Linkart" />
 
 Unlimited link-in-bio pages on your own domain.
-
-<a href="https://linkart.byaru.com"><code>linkart.byaru.com&nbsp;↗</code></a>
 
 </td>
 </tr>
 <tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
-<a href="https://roost.app.rsynk.com"><img src="https://img.shields.io/badge/Roost-0891B2?style=flat&logo=go&logoColor=white" alt="Roost" /></a>
+<img src="https://img.shields.io/badge/Roost-0891B2?style=flat&logo=go&logoColor=white" alt="Roost" />
 
 Local apps live on your own domain, from one config file.
 
-<a href="https://roost.app.rsynk.com"><code>roost.app.rsynk.com&nbsp;↗</code></a>
 <a href="https://github.com/cdrrazan/Roost"><code>github&nbsp;↗</code></a>
 
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
 
-<a href="https://pasten.byaru.com"><img src="https://img.shields.io/badge/PasteN-EA580C?style=flat&logo=rubyonrails&logoColor=white" alt="PasteN" /></a>
+<img src="https://img.shields.io/badge/PasteN-EA580C?style=flat&logo=rubyonrails&logoColor=white" alt="PasteN" />
 
 End-to-end encrypted pastebin. One view, then gone.
-
-<a href="https://pasten.byaru.com"><code>pasten.byaru.com&nbsp;↗</code></a>
 
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
 
-<a href="https://kroma.byaru.com"><img src="https://img.shields.io/badge/Kromab-475569?style=flat&logo=cloudflare&logoColor=white" alt="Kromab" /></a>
+<img src="https://img.shields.io/badge/Kromab-475569?style=flat&logo=cloudflare&logoColor=white" alt="Kromab" />
 
 Self-hosted bookmarks, entirely on Cloudflare Pages.
-
-<a href="https://kroma.byaru.com"><code>kroma.byaru.com&nbsp;↗</code></a>
 
 </td>
 </tr>
 </table>
 
-<p align="center"><sub>🔒 Mostly private repos — links go straight to the live product.</sub></p>
+<p align="center"><sub>🔒 Mostly private repos — live links are temporarily unavailable.</sub></p>
 
 <br/>
 
