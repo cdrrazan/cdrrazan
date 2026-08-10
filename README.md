@@ -24,62 +24,94 @@ I am committed to leveraging my skills and knowledge to drive innovation and exc
 <tr>
 <td colspan="3" width="50%" valign="top" align="center">
 
+<br/>
+
 <img src="https://img.shields.io/badge/Trackaru-3B82F6?style=flat&logo=googlecalendar&logoColor=white" alt="Trackaru" />
 
 Every subscription in one place — never miss a payment.
 
+<br/>
+
 </td>
 <td colspan="3" width="50%" valign="top" align="center">
+
+<br/>
 
 <img src="https://img.shields.io/badge/Trovaru-059669?style=flat&logo=rubyonrails&logoColor=white" alt="Trovaru" />
 
 Domain & SSL ops across every registrar, one dashboard.
 
+<br/>
+
 </td>
 </tr>
 <tr>
 <td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
 
 <img src="https://img.shields.io/badge/Linkaru-D97706?style=flat&logo=typescript&logoColor=white" alt="Linkaru" />
 
 Short links, analytics, and QR codes.
 
+<br/>
+
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
 
 <img src="https://img.shields.io/badge/Keeparu-E11D48?style=flat&logo=rubyonrails&logoColor=white" alt="Keeparu" />
 
 A private writing vault — publish an entry when you choose.
 
+<br/>
+
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
 
 <img src="https://img.shields.io/badge/Linkart-7C3AED?style=flat&logo=rubyonrails&logoColor=white" alt="Linkart" />
 
 Unlimited link-in-bio pages on your own domain.
+
+<br/>
 
 </td>
 </tr>
 <tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
+<br/>
+
 <img src="https://img.shields.io/badge/Roost-0891B2?style=flat&logo=go&logoColor=white" alt="Roost" />
 
 Local apps live on your own domain, from one config file.
 
+<br/>
+
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
 
 <img src="https://img.shields.io/badge/PasteN-EA580C?style=flat&logo=rubyonrails&logoColor=white" alt="PasteN" />
 
 End-to-end encrypted pastebin. One view, then gone.
 
+<br/>
+
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
 
 <img src="https://img.shields.io/badge/Kromab-475569?style=flat&logo=cloudflare&logoColor=white" alt="Kromab" />
 
 Self-hosted bookmarks, entirely on Cloudflare Pages.
+
+<br/>
 
 </td>
 </tr>
