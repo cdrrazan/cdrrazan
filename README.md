@@ -67,8 +67,6 @@ Unlimited link-in-bio pages on your own domain.
 
 Local apps live on your own domain, from one config file.
 
-<a href="https://github.com/cdrrazan/Roost"><code>github&nbsp;↗</code></a>
-
 </td>
 <td colspan="2" width="33%" valign="top" align="center">
 
