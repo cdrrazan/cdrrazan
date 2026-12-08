@@ -1,12 +1,12 @@
 <h1 align="center">⚡️ Hi, I'm Rajan Bhattarai ⚡️</h1>
 
-<h4 align="center"><a href="https://cdrrazan.com"><img src="https://img.shields.io/badge/blog-%23FFA500.svg?&style=for-the-badge&logo=rss&logoColor=white"/></a> <a href="https://rajan.link/linkedin"><img src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white"/></a>   </h4>
+<h4 align="center"><a href="https://cdrrazan.com"><img src="https://img.shields.io/badge/blog-%23FFA500.svg?&style=for-the-badge&logo=rss&logoColor=white" alt="Blog"/></a> <a href="https://rajan.link/linkedin"><img src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>   </h4>
 
 <p align="center">🔭 <i> I am a Full Stack Software Developer & the author of "Case Brand when DEV". </i> <br/> <i> My primary interest is in Web Development, Personal Branding, and CyberSecurity! </i> 🔭  </p> 
 
 <p align="center">
-  <a href="https://shop.digitonx.com/b/case-brand-when-dev"><img src="https://i.imgur.com/kYEXfRn.jpeg" width="200" /></a>
-  <a href="https://shop.digitonx.com/b/custom-domain-and-email-101"><img src="https://i.imgur.com/S8kB9Lj.jpeg" width="200" /></a>
+  <a href="https://shop.digitonx.com/b/case-brand-when-dev"><img src="https://i.imgur.com/kYEXfRn.jpeg" width="200" alt="Case Brand when DEV book cover" /></a>
+  <a href="https://shop.digitonx.com/b/custom-domain-and-email-101"><img src="https://i.imgur.com/S8kB9Lj.jpeg" width="200" alt="Custom Domain and Email 101 book cover" /></a>
 </p>
 
 I hold a Master's Degree in Computer Science from Lincoln University, Malaysia, and bring over 6+ years of professional experience in the Information Technology and Services industry.
