@@ -22,7 +22,7 @@ I am committed to leveraging my skills and knowledge to drive innovation and exc
 
 <table>
 <tr>
-<td colspan="3" width="50%" valign="top" align="center">
+<td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
 
@@ -33,7 +33,7 @@ Every subscription in one place — never miss a payment.
 <br/>
 
 </td>
-<td colspan="3" width="50%" valign="top" align="center">
+<td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
 
@@ -44,8 +44,6 @@ Domain & SSL ops across every registrar, one dashboard.
 <br/>
 
 </td>
-</tr>
-<tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
@@ -57,6 +55,8 @@ Short links, analytics, and QR codes.
 <br/>
 
 </td>
+</tr>
+<tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
@@ -79,8 +79,6 @@ Unlimited link-in-bio pages on your own domain.
 <br/>
 
 </td>
-</tr>
-<tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
@@ -92,6 +90,8 @@ Local apps live on your own domain, from one config file.
 <br/>
 
 </td>
+</tr>
+<tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
@@ -114,8 +114,6 @@ Self-hosted bookmarks, entirely on Cloudflare Pages.
 <br/>
 
 </td>
-</tr>
-<tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
@@ -127,6 +125,8 @@ Claim a free name.devis.im subdomain and email alias.
 <br/>
 
 </td>
+</tr>
+<tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
@@ -142,41 +142,6 @@ Keyboard-first social media dashboard, every stream side by side.
 
 <br/>
 
-<img src="https://img.shields.io/badge/Signaru-16A34A?style=flat&logo=ruby&logoColor=white" alt="Signaru" />
-
-Browser-trusted TLS certificates via Let's Encrypt.
-
-<br/>
-
-</td>
-</tr>
-<tr>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
-<img src="https://img.shields.io/badge/Docaru-92400E?style=flat&logo=ruby&logoColor=white" alt="Docaru" />
-
-A vault for important documents, with renewal reminders.
-
-<br/>
-
-</td>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
-<img src="https://img.shields.io/badge/Dasharu-4F46E5?style=flat&logo=python&logoColor=white" alt="Dasharu" />
-
-Bookmarks, fleet health and a NEPSE portfolio on one page.
-
-<br/>
-
-</td>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
 <img src="https://img.shields.io/badge/Kamandar-111827?style=flat&logo=ruby&logoColor=white" alt="Kamandar" />
 
 Personal GitHub command center.
@@ -184,8 +149,6 @@ Personal GitHub command center.
 <br/>
 
 </td>
-</tr>
-<tr>
 <td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
@@ -197,30 +160,10 @@ Personal Jarvis-style voice assistant OS.
 <br/>
 
 </td>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
-<img src="https://img.shields.io/badge/TweetX-1DA1F2?style=flat&logo=ruby&logoColor=white" alt="TweetX" />
-
-Developer-first tweet automation: CLI and dashboard.
-
-<br/>
-
-</td>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
-<img src="https://img.shields.io/badge/Campo--26-B91C1C?style=flat" alt="Campo-26" />
-
-Live FIFA World Cup 2026 tracker with a 3D globe.
-
-<br/>
-
-</td>
 </tr>
 </table>
+
+<p align="center"><a href="https://rajan.dev/#web-apps"><b>View all apps on rajan.dev →</b></a></p>
 
 <p align="center"><sub>🔒 Mostly private repos — live links are temporarily unavailable.</sub></p>
 
@@ -265,55 +208,9 @@ The Ruby edition of the Boardly action.
 
 </td>
 </tr>
-<tr>
-<td colspan="3" width="50%" valign="top" align="center">
-
-<br/>
-
-<a href="https://github.com/cdrrazan/passgenx"><img src="https://img.shields.io/badge/passgenX-7C3AED?style=flat&logo=ruby&logoColor=white" alt="passgenX" /></a>
-
-Deterministic password generator CLI.
-
-<br/>
-
-</td>
-<td colspan="3" width="50%" valign="top" align="center">
-
-<br/>
-
-<a href="https://github.com/cdrrazan/certgen"><img src="https://img.shields.io/badge/certgen-15803D?style=flat&logo=letsencrypt&logoColor=white" alt="certgen" /></a>
-
-Free SSL certificates from Let's Encrypt, from the CLI.
-
-<br/>
-
-</td>
-</tr>
-<tr>
-<td colspan="3" width="50%" valign="top" align="center">
-
-<br/>
-
-<a href="https://github.com/cdrrazan/brandkit"><img src="https://img.shields.io/badge/Brand_KIT-DB2777?style=flat&logo=ruby&logoColor=white" alt="Brand KIT" /></a>
-
-Check domains and social usernames in one go.
-
-<br/>
-
-</td>
-<td colspan="3" width="50%" valign="top" align="center">
-
-<br/>
-
-<a href="https://github.com/cdrrazan/relinkly"><img src="https://img.shields.io/badge/relinkly-E9573F?style=flat&logo=rubygems&logoColor=white" alt="relinkly" /></a>
-
-Ruby gem wrapping the Rebrandly API.
-
-<br/>
-
-</td>
-</tr>
 </table>
+
+<p align="center"><a href="https://rajan.dev/#cli-apps"><b>View all tools, CLIs &amp; gems on rajan.dev →</b></a></p>
 
 <br/>
 
