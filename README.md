@@ -48,9 +48,9 @@ Domain & SSL ops across every registrar, one dashboard.
 
 <br/>
 
-<img src="https://img.shields.io/badge/Linkaru-D97706?style=flat&logo=typescript&logoColor=white" alt="Linkaru" />
+<img src="https://img.shields.io/badge/ColumnBird-1D9BF0?style=flat&logo=rubyonrails&logoColor=white" alt="ColumnBird" />
 
-Short links, analytics, and QR codes.
+Keyboard-first social media dashboard, every stream side by side.
 
 <br/>
 
@@ -61,9 +61,9 @@ Short links, analytics, and QR codes.
 
 <br/>
 
-<img src="https://img.shields.io/badge/Keeparu-E11D48?style=flat&logo=rubyonrails&logoColor=white" alt="Keeparu" />
+<img src="https://img.shields.io/badge/Linkaru-D97706?style=flat&logo=typescript&logoColor=white" alt="Linkaru" />
 
-A private writing vault — publish an entry when you choose.
+Short links, analytics, and QR codes.
 
 <br/>
 
@@ -83,6 +83,30 @@ Unlimited link-in-bio pages on your own domain.
 
 <br/>
 
+<img src="https://img.shields.io/badge/Keeparu-E11D48?style=flat&logo=rubyonrails&logoColor=white" alt="Keeparu" />
+
+A private writing vault — publish an entry when you choose.
+
+<br/>
+
+</td>
+</tr>
+<tr>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/devis.im-0EA5E9?style=flat&logo=ruby&logoColor=white" alt="devis.im" />
+
+Claim a free name.devis.im subdomain and email alias.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
 <img src="https://img.shields.io/badge/Roost-0891B2?style=flat&logo=go&logoColor=white" alt="Roost" />
 
 Local apps live on your own domain, from one config file.
@@ -90,8 +114,30 @@ Local apps live on your own domain, from one config file.
 <br/>
 
 </td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/Kamandar-111827?style=flat&logo=ruby&logoColor=white" alt="Kamandar" />
+
+Personal GitHub command center.
+
+<br/>
+
+</td>
 </tr>
 <tr>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/Everest-0F766E?style=flat&logo=typescript&logoColor=white" alt="Everest" />
+
+Personal Jarvis-style voice assistant OS.
+
+<br/>
+
+</td>
 <td colspan="2" width="33%" valign="top" align="center">
 
 <br/>
@@ -114,56 +160,10 @@ Self-hosted bookmarks, entirely on Cloudflare Pages.
 <br/>
 
 </td>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
-<img src="https://img.shields.io/badge/devis.im-0EA5E9?style=flat&logo=ruby&logoColor=white" alt="devis.im" />
-
-Claim a free name.devis.im subdomain and email alias.
-
-<br/>
-
-</td>
-</tr>
-<tr>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
-<img src="https://img.shields.io/badge/ColumnBird-1D9BF0?style=flat&logo=rubyonrails&logoColor=white" alt="ColumnBird" />
-
-Keyboard-first social media dashboard, every stream side by side.
-
-<br/>
-
-</td>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
-<img src="https://img.shields.io/badge/Kamandar-111827?style=flat&logo=ruby&logoColor=white" alt="Kamandar" />
-
-Personal GitHub command center.
-
-<br/>
-
-</td>
-<td colspan="2" width="33%" valign="top" align="center">
-
-<br/>
-
-<img src="https://img.shields.io/badge/Everest-0F766E?style=flat&logo=typescript&logoColor=white" alt="Everest" />
-
-Personal Jarvis-style voice assistant OS.
-
-<br/>
-
-</td>
 </tr>
 </table>
 
-<p align="center"><a href="https://rajan.dev/#web-apps"><b>View all apps on rajan.dev →</b></a></p>
+<p align="center"><a href="https://rajan.dev/#web-apps"><b>View all →</b></a></p>
 
 <p align="center"><sub>🔒 Mostly private repos — live links are temporarily unavailable.</sub></p>
 
@@ -210,7 +210,7 @@ The Ruby edition of the Boardly action.
 </tr>
 </table>
 
-<p align="center"><a href="https://rajan.dev/#cli-apps"><b>View all tools, CLIs &amp; gems on rajan.dev →</b></a></p>
+<p align="center"><a href="https://rajan.dev/#cli-apps"><b>View all →</b></a></p>
 
 <br/>
 
