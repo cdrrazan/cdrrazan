@@ -115,9 +115,274 @@ Self-hosted bookmarks, entirely on Cloudflare Pages.
 
 </td>
 </tr>
+<tr>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/devis.im-0EA5E9?style=flat&logo=ruby&logoColor=white" alt="devis.im" />
+
+Claim a free name.devis.im subdomain and email alias.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/ColumnBird-1D9BF0?style=flat&logo=rubyonrails&logoColor=white" alt="ColumnBird" />
+
+Keyboard-first social media dashboard, every stream side by side.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/Signaru-16A34A?style=flat&logo=ruby&logoColor=white" alt="Signaru" />
+
+Browser-trusted TLS certificates via Let's Encrypt.
+
+<br/>
+
+</td>
+</tr>
+<tr>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/Docaru-92400E?style=flat&logo=ruby&logoColor=white" alt="Docaru" />
+
+A vault for important documents, with renewal reminders.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/Dasharu-4F46E5?style=flat&logo=python&logoColor=white" alt="Dasharu" />
+
+Bookmarks, fleet health and a NEPSE portfolio on one page.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/Kamandar-111827?style=flat&logo=ruby&logoColor=white" alt="Kamandar" />
+
+Personal GitHub command center.
+
+<br/>
+
+</td>
+</tr>
+<tr>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/Everest-0F766E?style=flat&logo=typescript&logoColor=white" alt="Everest" />
+
+Personal Jarvis-style voice assistant OS.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/TweetX-1DA1F2?style=flat&logo=ruby&logoColor=white" alt="TweetX" />
+
+Developer-first tweet automation: CLI and dashboard.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<img src="https://img.shields.io/badge/Campo--26-B91C1C?style=flat" alt="Campo-26" />
+
+Live FIFA World Cup 2026 tracker with a 3D globe.
+
+<br/>
+
+</td>
+</tr>
 </table>
 
 <p align="center"><sub>🔒 Mostly private repos — live links are temporarily unavailable.</sub></p>
+
+<br/>
+
+<h2 align="center">⚙️ Dev Tools, CLIs &amp; Gems</h2>
+<p align="center"><i>Open source: click a badge for the repo or docs.</i></p>
+
+<table>
+<tr>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<a href="https://github.com/cdrrazan/Keel"><img src="https://img.shields.io/badge/Keel-334155?style=flat&logo=gnubash&logoColor=white" alt="Keel" /></a>
+
+Keep a codebase trustworthy after thousands of AI-agent edits.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<a href="https://boardly-gh.pages.dev"><img src="https://img.shields.io/badge/Boardly-2088FF?style=flat&logo=githubactions&logoColor=white" alt="Boardly" /></a>
+
+Config-driven GitHub Action for GitHub Projects.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<a href="https://github.com/cdrrazan/Boardly-ruby"><img src="https://img.shields.io/badge/Boardly_%28Ruby%29-CC342D?style=flat&logo=githubactions&logoColor=white" alt="Boardly (Ruby)" /></a>
+
+The Ruby edition of the Boardly action.
+
+<br/>
+
+</td>
+</tr>
+<tr>
+<td colspan="3" width="50%" valign="top" align="center">
+
+<br/>
+
+<a href="https://github.com/cdrrazan/passgenx"><img src="https://img.shields.io/badge/passgenX-7C3AED?style=flat&logo=ruby&logoColor=white" alt="passgenX" /></a>
+
+Deterministic password generator CLI.
+
+<br/>
+
+</td>
+<td colspan="3" width="50%" valign="top" align="center">
+
+<br/>
+
+<a href="https://github.com/cdrrazan/certgen"><img src="https://img.shields.io/badge/certgen-15803D?style=flat&logo=letsencrypt&logoColor=white" alt="certgen" /></a>
+
+Free SSL certificates from Let's Encrypt, from the CLI.
+
+<br/>
+
+</td>
+</tr>
+<tr>
+<td colspan="3" width="50%" valign="top" align="center">
+
+<br/>
+
+<a href="https://github.com/cdrrazan/brandkit"><img src="https://img.shields.io/badge/Brand_KIT-DB2777?style=flat&logo=ruby&logoColor=white" alt="Brand KIT" /></a>
+
+Check domains and social usernames in one go.
+
+<br/>
+
+</td>
+<td colspan="3" width="50%" valign="top" align="center">
+
+<br/>
+
+<a href="https://github.com/cdrrazan/relinkly"><img src="https://img.shields.io/badge/relinkly-E9573F?style=flat&logo=rubygems&logoColor=white" alt="relinkly" /></a>
+
+Ruby gem wrapping the Rebrandly API.
+
+<br/>
+
+</td>
+</tr>
+</table>
+
+<br/>
+
+<h2 align="center">🎨 Themes</h2>
+<p align="center"><i>Click a badge for the live demo.</i></p>
+
+<table>
+<tr>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<a href="https://showaru.theme.rsynk.com"><img src="https://img.shields.io/badge/showARU-F59E0B?style=flat&logo=jekyll&logoColor=white" alt="showARU" /></a>
+
+A fast and minimal link hub theme.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<a href="https://prasad.theme.rsynk.com"><img src="https://img.shields.io/badge/Prasad-0D9488?style=flat&logo=jekyll&logoColor=white" alt="Prasad" /></a>
+
+Portfolio and blog theme for developers.
+
+<br/>
+
+</td>
+<td colspan="2" width="33%" valign="top" align="center">
+
+<br/>
+
+<a href="https://fleet.theme.rsynk.com"><img src="https://img.shields.io/badge/Fleet-1E293B?style=flat&logo=html5&logoColor=white" alt="Fleet" /></a>
+
+Zero-build admin dashboard for self-hosted app fleets.
+
+<br/>
+
+</td>
+</tr>
+<tr>
+<td colspan="3" width="50%" valign="top" align="center">
+
+<br/>
+
+<a href="https://bookaru.theme.rsynk.com"><img src="https://img.shields.io/badge/Bookaru-9333EA?style=flat&logo=jekyll&logoColor=white" alt="Bookaru" /></a>
+
+Jekyll theme for selling your ebook.
+
+<br/>
+
+</td>
+<td colspan="3" width="50%" valign="top" align="center">
+
+<br/>
+
+<a href="https://linkstack.theme.rsynk.com"><img src="https://img.shields.io/badge/Linkstack-2563EB?style=flat&logo=jekyll&logoColor=white" alt="Linkstack" /></a>
+
+Jekyll link-in-bio theme.
+
+<br/>
+
+</td>
+</tr>
+</table>
+
+<p align="center"><sub>Everything in one place: <a href="https://rajan.dev">rajan.dev</a> · all my socials: <a href="https://rajanbhattarai.com">rajanbhattarai.com</a> · more on <a href="https://cdrrazan.com">cdrrazan.com</a></sub></p>
 
 <br/>
 
