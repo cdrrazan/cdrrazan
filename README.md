@@ -9,7 +9,7 @@
   <a href="https://shop.digitonx.com/b/custom-domain-and-email-101"><img src="https://i.imgur.com/S8kB9Lj.jpeg" width="200" alt="Custom Domain and Email 101 book cover" /></a>
 </p>
 
-I hold a Master's Degree in Computer Science from Lincoln University, Malaysia, and bring 8+ years of professional experience in the Information Technology and Services industry.
+I hold a Master's Degree in Computer Science from Lincoln University College, Malaysia, and bring 8+ years of professional experience in the Information Technology and Services industry.
 
 As a Senior Software Engineer, I specialize in building robust and scalable websites and web applications, with a particular expertise in Ruby on Rails. My passion for technology extends to the dynamic field of Cybersecurity, where I avidly follow global trends and developments.
 
