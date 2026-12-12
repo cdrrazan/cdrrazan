@@ -8,6 +8,9 @@
 #
 #   ruby scripts/build_cards.rb
 #
+# Tile logos are Simple Icons (CC0, https://simpleicons.org) stored in
+# assets/icons/<slug>.svg; to add one, download it there and set `icon:`.
+#
 # The script rewrites assets/cards/{light,dark}/*.svg and the card blocks in
 # README.md between the <!-- cards:<section> --> markers. Stdlib only.
 
@@ -21,36 +24,36 @@ PROJECTS = {
   "apps" => {
     kind: "App",
     items: [
-      { name: "Trackaru",   color: "#3B82F6", stack: %w[React Supabase], pitch: "Every subscription in one place — never miss a payment." },
-      { name: "Trovaru",    color: "#059669", stack: %w[Rails],          pitch: "Domain & SSL ops across every registrar, one dashboard." },
-      { name: "ColumnBird", color: "#1D9BF0", stack: %w[Rails],          pitch: "Keyboard-first social media dashboard, every stream side by side." },
-      { name: "Linkaru",    color: "#D97706", stack: %w[TypeScript],     pitch: "Short links, analytics, and QR codes." },
-      { name: "Linkart",    color: "#7C3AED", stack: %w[Rails],          pitch: "Unlimited link-in-bio pages on your own domain." },
-      { name: "Keeparu",    color: "#E11D48", stack: %w[Rails],          pitch: "A private writing vault — publish an entry when you choose." },
-      { name: "devis.im",   color: "#0EA5E9", stack: %w[Ruby],           pitch: "Claim a free name.devis.im subdomain and email alias." },
-      { name: "Roost",      color: "#0891B2", stack: %w[Go],             pitch: "Local apps live on your own domain, from one config file." },
-      { name: "Kamandar",   color: "#111827", stack: %w[Ruby],           pitch: "Personal GitHub command center." },
-      { name: "Everest",    color: "#0F766E", stack: %w[TypeScript],     pitch: "Personal Jarvis-style voice assistant OS." },
-      { name: "PasteN",     color: "#EA580C", stack: %w[Rails],          pitch: "End-to-end encrypted pastebin. One view, then gone." },
-      { name: "Kromab",     color: "#475569", stack: ["Cloudflare Pages"], pitch: "Self-hosted bookmarks, entirely on Cloudflare Pages." }
+      { name: "Trackaru", icon: "react",   color: "#3B82F6", stack: %w[React Supabase], pitch: "Every subscription in one place — never miss a payment." },
+      { name: "Trovaru", icon: "rubyonrails",    color: "#059669", stack: %w[Rails],          pitch: "Domain & SSL ops across every registrar, one dashboard." },
+      { name: "ColumnBird", icon: "rubyonrails", color: "#1D9BF0", stack: %w[Rails],          pitch: "Keyboard-first social media dashboard, every stream side by side." },
+      { name: "Linkaru", icon: "typescript",    color: "#D97706", stack: %w[TypeScript],     pitch: "Short links, analytics, and QR codes." },
+      { name: "Linkart", icon: "rubyonrails",    color: "#7C3AED", stack: %w[Rails],          pitch: "Unlimited link-in-bio pages on your own domain." },
+      { name: "Keeparu", icon: "rubyonrails",    color: "#E11D48", stack: %w[Rails],          pitch: "A private writing vault — publish an entry when you choose." },
+      { name: "devis.im", icon: "ruby",   color: "#0EA5E9", stack: %w[Ruby],           pitch: "Claim a free name.devis.im subdomain and email alias." },
+      { name: "Roost", icon: "go",      color: "#0891B2", stack: %w[Go],             pitch: "Local apps live on your own domain, from one config file." },
+      { name: "Kamandar", icon: "ruby",   color: "#111827", stack: %w[Ruby],           pitch: "Personal GitHub command center." },
+      { name: "Everest", icon: "typescript",    color: "#0F766E", stack: %w[TypeScript],     pitch: "Personal Jarvis-style voice assistant OS." },
+      { name: "PasteN", icon: "rubyonrails",     color: "#EA580C", stack: %w[Rails],          pitch: "End-to-end encrypted pastebin. One view, then gone." },
+      { name: "Kromab", icon: "cloudflare",     color: "#475569", stack: ["Cloudflare Pages"], pitch: "Self-hosted bookmarks, entirely on Cloudflare Pages." }
     ]
   },
   "tools" => {
     kind: "Open source",
     items: [
-      { name: "Keel",           color: "#334155", stack: %w[Bash],                  url: "https://github.com/cdrrazan/Keel",         pitch: "Keep a codebase trustworthy after thousands of AI-agent edits." },
-      { name: "Boardly",        color: "#2088FF", stack: ["GitHub Action"],         url: "https://boardly-gh.pages.dev",             pitch: "Config-driven GitHub Action for GitHub Projects." },
-      { name: "Boardly (Ruby)", color: "#CC342D", stack: ["Ruby", "GitHub Action"], url: "https://github.com/cdrrazan/Boardly-ruby", pitch: "The Ruby edition of the Boardly action." }
+      { name: "Keel", icon: "gnubash",           color: "#334155", stack: %w[Bash],                  url: "https://github.com/cdrrazan/Keel",         pitch: "Keep a codebase trustworthy after thousands of AI-agent edits." },
+      { name: "Boardly", icon: "githubactions",        color: "#2088FF", stack: ["GitHub Action"],         url: "https://boardly-gh.pages.dev",             pitch: "Config-driven GitHub Action for GitHub Projects." },
+      { name: "Boardly (Ruby)", icon: "ruby", color: "#CC342D", stack: ["Ruby", "GitHub Action"], url: "https://github.com/cdrrazan/Boardly-ruby", pitch: "The Ruby edition of the Boardly action." }
     ]
   },
   "themes" => {
     kind: "Theme",
     items: [
-      { name: "showARU",   color: "#F59E0B", stack: %w[Jekyll], url: "https://showaru.theme.rsynk.com",   pitch: "A fast and minimal link hub theme." },
-      { name: "Prasad",    color: "#0D9488", stack: %w[Jekyll], url: "https://prasad.theme.rsynk.com",    pitch: "Portfolio and blog theme for developers." },
-      { name: "Fleet",     color: "#1E293B", stack: %w[HTML],   url: "https://fleet.theme.rsynk.com",     pitch: "Zero-build admin dashboard for self-hosted app fleets." },
-      { name: "Bookaru",   color: "#9333EA", stack: %w[Jekyll], url: "https://bookaru.theme.rsynk.com",   pitch: "Jekyll theme for selling your ebook." },
-      { name: "Linkstack", color: "#2563EB", stack: %w[Jekyll], url: "https://linkstack.theme.rsynk.com", pitch: "Jekyll link-in-bio theme." }
+      { name: "showARU", icon: "jekyll",   color: "#F59E0B", stack: %w[Jekyll], url: "https://showaru.theme.rsynk.com",   pitch: "A fast and minimal link hub theme." },
+      { name: "Prasad", icon: "jekyll",    color: "#0D9488", stack: %w[Jekyll], url: "https://prasad.theme.rsynk.com",    pitch: "Portfolio and blog theme for developers." },
+      { name: "Fleet", icon: "html5",     color: "#1E293B", stack: %w[HTML],   url: "https://fleet.theme.rsynk.com",     pitch: "Zero-build admin dashboard for self-hosted app fleets." },
+      { name: "Bookaru", icon: "jekyll",   color: "#9333EA", stack: %w[Jekyll], url: "https://bookaru.theme.rsynk.com",   pitch: "Jekyll theme for selling your ebook." },
+      { name: "Linkstack", icon: "jekyll", color: "#2563EB", stack: %w[Jekyll], url: "https://linkstack.theme.rsynk.com", pitch: "Jekyll link-in-bio theme." }
     ]
   }
 }.freeze
@@ -66,6 +69,18 @@ HEIGHT = 172
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 PITCH_CHARS = 39 # SVG has no text wrapping; ~39 chars of 14px text fit the card width
+
+# Reads the single <path> from a Simple Icons file (24×24 viewBox).
+#
+# @param slug [String] e.g. "rubyonrails"
+# @return [String] path data
+# @raise [RuntimeError] if the icon file or its path is missing
+def icon_path(slug)
+  file = File.join(ROOT, "assets/icons", "#{slug}.svg")
+  raise "Missing icon #{file}" unless File.exist?(file)
+
+  File.read(file)[/<path d="([^"]+)"/, 1] || raise("No <path> in #{file}")
+end
 
 # @param name [String] project name
 # @return [String] file-safe slug, e.g. "Boardly (Ruby)" -> "boardly-ruby"
@@ -160,7 +175,7 @@ def card_svg(project, kind, palette)
       <rect x="0" y="0" width="#{WIDTH}" height="4" fill="#{color}"/>
     </g>
     <rect x="20" y="20" width="40" height="40" rx="10" fill="#{color}" stroke="#{palette[:border]}"/>
-    <text x="40" y="47" text-anchor="middle" font-family="#{FONT}" font-size="20" font-weight="700" fill="#FFFFFF">#{e.(project[:name][0].upcase)}</text>
+    <path transform="translate(28 28) scale(1)" d="#{icon_path(project[:icon])}" fill="#FFFFFF"/>
     <text x="72" y="37" font-family="#{FONT}" font-size="18" font-weight="700" fill="#{palette[:text]}">#{e.(project[:name])}</text>
     <text x="72" y="55" font-family="#{FONT}" font-size="11" font-weight="600" letter-spacing="0.6" fill="#{label_color}">#{e.(kind.upcase)}</text>
     #{arrow}

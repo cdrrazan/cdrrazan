@@ -10,6 +10,7 @@ Layout:
 
 - `README.md`: the profile page.
 - `assets/cards/{light,dark}/*.svg`: one project card per project, a light and a dark version. These are generated, so don't hand-edit them.
+- `assets/icons/*.svg`: the tech-stack logos on the card tiles, from Simple Icons (CC0, simpleicons.org). To use a new one, download it here and set `icon:` on the project.
 - `scripts/build_cards.rb`: builds the cards from its `PROJECTS` list. It needs Ruby and nothing beyond the standard library.
 
 No tests, no dependencies, no CI. "Deploying" = merging to `main`; GitHub renders it immediately.
