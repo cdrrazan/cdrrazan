@@ -37,7 +37,7 @@ PROJECTS = {
       { name: "Roost", logo: "fleet.svg", icon: "go",      color: "#5B54E6", stack: %w[Go],             url: "https://roost.rsynk.app", pitch: "Local apps live on your own domain, from one config file." },
       { name: "Kamandar", logo: "kamandar.png", backed: true, icon: "ruby",   color: "#A0603F", stack: %w[Ruby],           url: "https://kamandar.rsynk.app", pitch: "Personal GitHub command center." },
       { name: "Everest", logo: "everest.svg", icon: "typescript",    color: "#4EA1FF", stack: %w[TypeScript],     url: "https://everest.rsynk.app", pitch: "Personal Jarvis-style voice assistant OS." },
-      { name: "PasteN", logo: "pasten.svg", icon: "rubyonrails",     color: "#4560FF", stack: %w[Rails],          url: "https://pasten.rsynk.app", pitch: "End-to-end encrypted pastebin. One view, then gone." },
+      { name: "PasteN", logo: "pasten.svg", icon: "rubyonrails",     color: "#4560FF", border: "#FFD166", stack: %w[Rails],          url: "https://pasten.rsynk.app", pitch: "End-to-end encrypted pastebin. One view, then gone." },
       { name: "Kromab", logo: "kromab.svg", icon: "cloudflare",     color: "#4F46E5", stack: ["Cloudflare Pages"], url: "https://kromab.rsynk.app", pitch: "Self-hosted bookmarks, entirely on Cloudflare Pages." }
     ]
   },
@@ -46,7 +46,7 @@ PROJECTS = {
     items: [
       { name: "Keel", icon: "gnubash",           color: "#334155", stack: %w[Bash],                  url: "https://github.com/cdrrazan/Keel",         pitch: "Keep a codebase trustworthy after thousands of AI-agent edits." },
       { name: "Boardly", logo: "boardly.svg", icon: "githubactions",        color: "#8B7BFF", stack: ["GitHub Action"],         url: "https://boardly-gh.pages.dev",             pitch: "Config-driven GitHub Action for GitHub Projects." },
-      { name: "Boardly (Ruby)", logo: "boardly.svg", icon: "ruby", color: "#8B7BFF", stack: ["Ruby", "GitHub Action"], url: "https://github.com/cdrrazan/Boardly-ruby", pitch: "The Ruby edition of the Boardly action." }
+      { name: "Boardly (Ruby)", logo: "boardly.svg", icon: "ruby", color: "#8B7BFF", border: "#37E0C8", stack: ["Ruby", "GitHub Action"], url: "https://github.com/cdrrazan/Boardly-ruby", pitch: "The Ruby edition of the Boardly action." }
     ]
   },
   "themes" => {
@@ -55,7 +55,7 @@ PROJECTS = {
       { name: "showARU", icon: "jekyll",   color: "#F59E0B", stack: %w[Jekyll], url: "https://showaru.theme.rsynk.com",   pitch: "A fast and minimal link hub theme." },
       { name: "Prasad", icon: "jekyll",    color: "#0D9488", stack: %w[Jekyll], url: "https://prasad.theme.rsynk.com",    pitch: "Portfolio and blog theme for developers." },
       { name: "Fleet", logo: "fleet.svg", icon: "html5",     color: "#5B54E6", stack: %w[HTML],   url: "https://fleet.theme.rsynk.com",     pitch: "Zero-build admin dashboard for self-hosted app fleets." },
-      { name: "Bookaru", icon: "jekyll",   color: "#9333EA", stack: %w[Jekyll], url: "https://bookaru.theme.rsynk.com",   pitch: "Jekyll theme for selling your ebook." },
+      { name: "Bookaru", icon: "jekyll",   color: "#DB2777", stack: %w[Jekyll], url: "https://bookaru.theme.rsynk.com",   pitch: "Jekyll theme for selling your ebook." },
       { name: "Linkstack", icon: "jekyll", color: "#2563EB", stack: %w[Jekyll], url: "https://linkstack.theme.rsynk.com", pitch: "Jekyll link-in-bio theme." }
     ]
   }
@@ -70,6 +70,7 @@ THEMES = {
 CARD_W = 320
 BAR_H = 30 # browser-style URL bar across the top of each card
 CARD_H = 182 + BAR_H
+RADIUS = 16
 PAD_X = 6 # canvas margin around the card, so neighbouring cards don't touch
 PAD_TOP = 4
 PAD_BOTTOM = 10
@@ -160,6 +161,27 @@ def wrap(text, max)
   lines
 end
 
+# The card's border colour: the logo's colour (`color`), or `border:` when a project needs another
+# colour from its logo so it doesn't repeat its neighbour's.
+#
+# @param project [Hash]
+# @return [String] "#RRGGBB"
+def border_color(project)
+  project[:border] || project[:color]
+end
+
+# Straight-line distance between two colours in RGB space (0 = identical, ~441 = black vs white).
+#
+# @param a [String] "#RRGGBB"
+# @param b [String] "#RRGGBB"
+# @return [Float]
+def color_distance(a, b)
+  rgb = ->(hex) { hex.delete("#").scan(/../).map { |c| c.to_i(16) } }
+  Math.sqrt(rgb.(a).zip(rgb.(b)).sum { |x, y| (x - y)**2 })
+end
+
+MIN_BORDER_DISTANCE = 90 # below this, neighbouring borders read as the same colour
+
 # Monospace chips are 12px, so width tracks character count closely.
 #
 # @param label [String]
@@ -223,14 +245,14 @@ def card_svg(project, kind, palette)
     <svg xmlns="http://www.w3.org/2000/svg" width="#{WIDTH}" height="#{HEIGHT}" viewBox="0 0 #{WIDTH} #{HEIGHT}" role="img" aria-labelledby="t-#{id}">
     <title id="t-#{id}">#{e.(project[:name])}: #{e.(project[:pitch])}</title>
     <defs>
-      <clipPath id="c-#{id}"><rect width="#{w}" height="#{h}" rx="6"/></clipPath>
+      <clipPath id="c-#{id}"><rect width="#{w}" height="#{h}" rx="#{RADIUS}"/></clipPath>
     </defs>
     <g transform="translate(#{PAD_X} #{PAD_TOP})">
-    <rect width="#{w}" height="#{h}" rx="6" fill="#{palette[:bg]}"/>
+    <rect width="#{w}" height="#{h}" rx="#{RADIUS}" fill="#{palette[:bg]}"/>
     <g clip-path="url(#c-#{id})">
       #{url_bar}
     </g>
-    <rect x="0.5" y="0.5" width="#{w - 1}" height="#{h - 1}" rx="5.5" fill="none" stroke="#{palette[:border]}"/>
+    <rect x="0.75" y="0.75" width="#{w - 1.5}" height="#{h - 1.5}" rx="#{RADIUS - 0.75}" fill="none" stroke="#{border_color(project)}" stroke-width="1.5"/>
     <g transform="translate(0 #{BAR_H})">
     #{tile_svg(project, palette, id, at: [20, 22], size: 44)}
     <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}">#{e.(project[:name])}</text>
@@ -261,6 +283,13 @@ readme_path = File.join(ROOT, "README.md")
 readme = File.read(readme_path)
 
 PROJECTS.each do |section, config|
+  # No two consecutive cards may share a border colour; set `border:` to another colour from the logo.
+  config[:items].each_cons(2) do |a, b|
+    next if color_distance(border_color(a), border_color(b)) >= MIN_BORDER_DISTANCE
+
+    raise "#{a[:name]} and #{b[:name]} have near-identical borders (#{border_color(a)} vs #{border_color(b)})"
+  end
+
   cards = config[:items].map do |project|
     versions = THEMES.to_h do |theme, palette|
       svg = card_svg(project, config[:kind], palette)
