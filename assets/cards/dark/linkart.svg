@@ -52,7 +52,7 @@
   <rect width="24" height="24" rx="6.5" fill="#141310"/>
   <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" fill="#FFD84D" transform="translate(12 12) scale(0.62) translate(-12 -12)"/>
 </svg>
-<text x="76" y="42" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#E6EDF3">Linkart</text>
+<text x="76" y="42" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#E6EDF3" stroke="#E6EDF3" stroke-width="0.7" stroke-linejoin="round">Linkart</text>
 <text x="76" y="60" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#E6B422">APP</text>
 
 <text x="20" y="100" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#E6EDF3" fill-opacity="0.88">Unlimited link-in-bio pages on your</text>

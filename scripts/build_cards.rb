@@ -202,6 +202,8 @@ def card_svg(project, kind, palette)
   # Brand colours that are too dark for the card (e.g. Kamandar's near-black on dark) fall back to
   # muted text; 4.5:1 because the label is small.
   label_color = contrast(color, palette[:bg]) >= 4.5 ? color : palette[:muted]
+  # Monaco has no bold face, so browsers draw font-weight 700 as regular; a hairline stroke in the
+  # text colour thickens the project name instead.
   shadow_color, shadow_opacity = palette[:shadow]
   w = CARD_W
   h = CARD_H
@@ -290,7 +292,7 @@ def card_svg(project, kind, palette)
     <rect x="0.6" y="0.6" width="#{w - 1.2}" height="#{h - 1.2}" rx="17.4" fill="none" stroke="url(#e-#{id})" stroke-width="1.2"/>
     <g transform="translate(0 #{BAR_H})">
     #{tile_svg(project, palette, id, at: [20, 22], size: 44)}
-    <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}">#{e.(project[:name])}</text>
+    <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}" stroke="#{palette[:text]}" stroke-width="0.7" stroke-linejoin="round">#{e.(project[:name])}</text>
     <text x="76" y="60" font-family="#{FONT}" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#{label_color}">#{e.(kind.upcase)}</text>
     #{arrow}
     #{pitch}

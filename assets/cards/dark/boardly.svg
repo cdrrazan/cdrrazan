@@ -64,7 +64,7 @@
   </g>
   <path d="M40 44.5l4.5 4.5L54 39.5" fill="none" stroke="#0b0d12" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
-<text x="76" y="42" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#E6EDF3">Boardly</text>
+<text x="76" y="42" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#E6EDF3" stroke="#E6EDF3" stroke-width="0.7" stroke-linejoin="round">Boardly</text>
 <text x="76" y="60" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#8B7BFF">OPEN SOURCE</text>
 <circle cx="288" cy="34" r="13" fill="#8B7BFF" fill-opacity="0.16" stroke="#8B7BFF" stroke-opacity="0.35"/>
 <path d="M283.5 38.5 L292.5 29.5 M286 29.5 H292.5 V36" stroke="#8B7BFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
