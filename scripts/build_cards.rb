@@ -26,7 +26,7 @@ PROJECTS = {
   "apps" => {
     kind: "App",
     items: [
-      { name: "Trackaru", logo: "trackaru.svg", backed: true, icon: "react",   color: "#8B5CF6", stack: %w[React Supabase], pitch: "Every subscription in one place — never miss a payment." },
+      { name: "Trackaru", logo: "trackaru.png", icon: "react",   color: "#8856F7", stack: %w[React Supabase], pitch: "Every subscription in one place — never miss a payment." },
       { name: "Trovaru", logo: "trovaru.png", icon: "rubyonrails",    color: "#0F6E56", stack: %w[Rails],          pitch: "Domain & SSL ops across every registrar, one dashboard." },
       { name: "ColumnBird", icon: "rubyonrails", color: "#1D9BF0", stack: %w[Rails],          pitch: "Keyboard-first social media dashboard, every stream side by side." },
       { name: "Linkaru", logo: "linkaru.png", icon: "typescript",    color: "#C85C3B", stack: %w[TypeScript],     pitch: "Short links, analytics, and QR codes." },
