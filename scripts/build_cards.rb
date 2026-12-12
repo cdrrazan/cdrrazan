@@ -61,20 +61,16 @@ PROJECTS = {
   }
 }.freeze
 
-# Palettes follow GitHub's own light and dark themes so cards blend into the page.
-# glow/mesh: brand-tint strength · edge: gradient-border strength · shine: top highlight ·
-# shadow: drop-shadow colour and opacity · chip_tint: brand fill behind stack chips.
+# Palettes are GitHub's own canvas, border and text colours, so cards read as native boxes.
 THEMES = {
-  "light" => { bg: "#FFFFFF", border: "#D0D7DE", text: "#1F2328", muted: "#59636E", chip_bg: "#F6F8FA", chip_border: "#D0D7DE",
-               glow: 0.16, mesh: 0.07, edge: 0.85, shine: 0.9, shadow: ["#1F2328", 0.10], chip_tint: 0.08 },
-  "dark"  => { bg: "#12161D", border: "#30363D", text: "#E6EDF3", muted: "#9198A1", chip_bg: "#21262D", chip_border: "#30363D",
-               glow: 0.30, mesh: 0.12, edge: 0.95, shine: 0.22, shadow: ["#000000", 0.55], chip_tint: 0.16 }
+  "light" => { bg: "#FFFFFF", border: "#D0D7DE", text: "#1F2328", muted: "#59636E", chip_bg: "#F6F8FA", chip_border: "#D0D7DE" },
+  "dark"  => { bg: "#0D1117", border: "#30363D", text: "#E6EDF3", muted: "#9198A1", chip_bg: "#151B23", chip_border: "#30363D" }
 }.freeze
 
 CARD_W = 320
 BAR_H = 30 # browser-style URL bar across the top of each card
 CARD_H = 182 + BAR_H
-PAD_X = 6 # canvas margin around the card for the drop shadow
+PAD_X = 6 # canvas margin around the card, so neighbouring cards don't touch
 PAD_TOP = 4
 PAD_BOTTOM = 10
 WIDTH = CARD_W + (PAD_X * 2)
@@ -164,23 +160,6 @@ def wrap(text, max)
   lines
 end
 
-# WCAG relative luminance of a "#RRGGBB" colour.
-#
-# @param hex [String]
-# @return [Float] 0.0 (black) to 1.0 (white)
-def luminance(hex)
-  r, g, b = hex.delete("#").scan(/../).map { |c| c.to_i(16) / 255.0 }.map do |c|
-    c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055)**2.4
-  end
-  (0.2126 * r) + (0.7152 * g) + (0.0722 * b)
-end
-
-# @return [Float] WCAG contrast ratio between two colours
-def contrast(a, b)
-  hi, lo = [luminance(a), luminance(b)].minmax.reverse
-  (hi + 0.05) / (lo + 0.05)
-end
-
 # Monospace chips are 12px, so width tracks character count closely.
 #
 # @param label [String]
@@ -195,12 +174,7 @@ end
 # @return [String] SVG document
 def card_svg(project, kind, palette)
   id = slug(project[:name])
-  color = project[:color]
   e = ->(s) { CGI.escapeHTML(s) }
-  # Brand colours that are too dark for the card (e.g. Kamandar's near-black on dark) fall back to
-  # muted text; 4.5:1 because the label is small.
-  label_color = contrast(color, palette[:bg]) >= 4.5 ? color : palette[:muted]
-  shadow_color, shadow_opacity = palette[:shadow]
   w = CARD_W
   h = CARD_H
 
@@ -208,8 +182,8 @@ def card_svg(project, kind, palette)
   chips = project[:stack].map do |label|
     cw = chip_width(label)
     svg = <<~CHIP
-      <rect x="#{chips_x}" y="150" width="#{cw}" height="22" rx="11" fill="#{color}" fill-opacity="#{palette[:chip_tint]}" stroke="#{color}" stroke-opacity="0.35"/>
-      <text x="#{chips_x + (cw / 2.0)}" y="165" text-anchor="middle" font-family="#{MONO}" font-size="11" font-weight="500" fill="#{palette[:text]}" fill-opacity="0.8">#{e.(label)}</text>
+      <rect x="#{chips_x}" y="150" width="#{cw}" height="22" rx="11" fill="#{palette[:chip_bg]}" stroke="#{palette[:chip_border]}"/>
+      <text x="#{chips_x + (cw / 2.0)}" y="165" text-anchor="middle" font-family="#{MONO}" font-size="11" fill="#{palette[:muted]}">#{e.(label)}</text>
     CHIP
     chips_x += cw + 6
     svg
@@ -222,8 +196,8 @@ def card_svg(project, kind, palette)
   # Linked cards get a round arrow button so it's obvious they're clickable.
   arrow = if project[:url]
     <<~ARROW
-      <circle cx="288" cy="34" r="13" fill="#{color}" fill-opacity="#{palette[:chip_tint]}" stroke="#{color}" stroke-opacity="0.35"/>
-      <path d="M283.5 38.5 L292.5 29.5 M286 29.5 H292.5 V36" stroke="#{label_color}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="288" cy="34" r="13" fill="#{palette[:chip_bg]}" stroke="#{palette[:chip_border]}"/>
+      <path d="M283.5 38.5 L292.5 29.5 M286 29.5 H292.5 V36" stroke="#{palette[:muted]}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     ARROW
   end
 
@@ -249,50 +223,21 @@ def card_svg(project, kind, palette)
     <svg xmlns="http://www.w3.org/2000/svg" width="#{WIDTH}" height="#{HEIGHT}" viewBox="0 0 #{WIDTH} #{HEIGHT}" role="img" aria-labelledby="t-#{id}">
     <title id="t-#{id}">#{e.(project[:name])}: #{e.(project[:pitch])}</title>
     <defs>
-      <clipPath id="c-#{id}"><rect width="#{w}" height="#{h}" rx="18"/></clipPath>
-      <filter id="s-#{id}" x="-10%" y="-10%" width="120%" height="130%">
-        <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#{shadow_color}" flood-opacity="#{shadow_opacity}"/>
-      </filter>
-      <radialGradient id="g-#{id}" cx="0.92" cy="0" r="0.85">
-        <stop offset="0" stop-color="#{color}" stop-opacity="#{palette[:glow]}"/>
-        <stop offset="1" stop-color="#{color}" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="m-#{id}" cx="0" cy="1" r="0.7">
-        <stop offset="0" stop-color="#{color}" stop-opacity="#{palette[:mesh]}"/>
-        <stop offset="1" stop-color="#{color}" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="e-#{id}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#{color}" stop-opacity="#{palette[:edge]}"/>
-        <stop offset="0.45" stop-color="#{palette[:border]}" stop-opacity="0.9"/>
-        <stop offset="1" stop-color="#{color}" stop-opacity="0.35"/>
-      </linearGradient>
-      <linearGradient id="h-#{id}" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-        <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="#{palette[:shine]}"/>
-        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="d-#{id}" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#{color}" stop-opacity="0.45"/>
-        <stop offset="0.6" stop-color="#{palette[:border]}" stop-opacity="0.8"/>
-        <stop offset="1" stop-color="#{palette[:border]}" stop-opacity="0"/>
-      </linearGradient>
+      <clipPath id="c-#{id}"><rect width="#{w}" height="#{h}" rx="6"/></clipPath>
     </defs>
     <g transform="translate(#{PAD_X} #{PAD_TOP})">
-    <rect width="#{w}" height="#{h}" rx="18" fill="#{palette[:bg]}" filter="url(#s-#{id})"/>
+    <rect width="#{w}" height="#{h}" rx="6" fill="#{palette[:bg]}"/>
     <g clip-path="url(#c-#{id})">
-      <rect width="#{w}" height="#{h}" fill="url(#g-#{id})"/>
-      <rect width="#{w}" height="#{h}" fill="url(#m-#{id})"/>
       #{url_bar}
-      <rect x="40" y="0" width="#{w - 80}" height="1.2" fill="url(#h-#{id})"/>
     </g>
-    <rect x="0.6" y="0.6" width="#{w - 1.2}" height="#{h - 1.2}" rx="17.4" fill="none" stroke="url(#e-#{id})" stroke-width="1.2"/>
+    <rect x="0.5" y="0.5" width="#{w - 1}" height="#{h - 1}" rx="5.5" fill="none" stroke="#{palette[:border]}"/>
     <g transform="translate(0 #{BAR_H})">
     #{tile_svg(project, palette, id, at: [20, 22], size: 44)}
     <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}">#{e.(project[:name])}</text>
-    <text x="76" y="60" font-family="#{FONT}" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#{label_color}">#{e.(kind.upcase)}</text>
+    <text x="76" y="60" font-family="#{FONT}" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#{palette[:muted]}">#{e.(kind.upcase)}</text>
     #{arrow}
     #{pitch}
-    <rect x="20" y="137" width="#{w - 40}" height="1" fill="url(#d-#{id})"/>
+    <rect x="20" y="137" width="#{w - 40}" height="1" fill="#{palette[:border]}"/>
     #{chips}</g></g></svg>
   SVG
 end

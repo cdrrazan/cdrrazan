@@ -1,52 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="332" height="226" viewBox="0 0 332 226" role="img" aria-labelledby="t-boardly-ruby">
 <title id="t-boardly-ruby">Boardly (Ruby): The Ruby edition of the Boardly action.</title>
 <defs>
-  <clipPath id="c-boardly-ruby"><rect width="320" height="212" rx="18"/></clipPath>
-  <filter id="s-boardly-ruby" x="-10%" y="-10%" width="120%" height="130%">
-    <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.55"/>
-  </filter>
-  <radialGradient id="g-boardly-ruby" cx="0.92" cy="0" r="0.85">
-    <stop offset="0" stop-color="#8B7BFF" stop-opacity="0.3"/>
-    <stop offset="1" stop-color="#8B7BFF" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="m-boardly-ruby" cx="0" cy="1" r="0.7">
-    <stop offset="0" stop-color="#8B7BFF" stop-opacity="0.12"/>
-    <stop offset="1" stop-color="#8B7BFF" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="e-boardly-ruby" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#8B7BFF" stop-opacity="0.95"/>
-    <stop offset="0.45" stop-color="#30363D" stop-opacity="0.9"/>
-    <stop offset="1" stop-color="#8B7BFF" stop-opacity="0.35"/>
-  </linearGradient>
-  <linearGradient id="h-boardly-ruby" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-    <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.22"/>
-    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="d-boardly-ruby" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#8B7BFF" stop-opacity="0.45"/>
-    <stop offset="0.6" stop-color="#30363D" stop-opacity="0.8"/>
-    <stop offset="1" stop-color="#30363D" stop-opacity="0"/>
-  </linearGradient>
+  <clipPath id="c-boardly-ruby"><rect width="320" height="212" rx="6"/></clipPath>
 </defs>
 <g transform="translate(6 4)">
-<rect width="320" height="212" rx="18" fill="#12161D" filter="url(#s-boardly-ruby)"/>
+<rect width="320" height="212" rx="6" fill="#0D1117"/>
 <g clip-path="url(#c-boardly-ruby)">
-  <rect width="320" height="212" fill="url(#g-boardly-ruby)"/>
-  <rect width="320" height="212" fill="url(#m-boardly-ruby)"/>
-  <rect width="320" height="30" fill="#21262D" fill-opacity="0.6"/>
+  <rect width="320" height="30" fill="#151B23" fill-opacity="0.6"/>
 <rect y="29" width="320" height="1" fill="#30363D" fill-opacity="0.7"/>
 <circle cx="20" cy="15" r="4" fill="#FF5F57"/>
 <circle cx="32" cy="15" r="4" fill="#FEBC2E"/>
 <circle cx="44" cy="15" r="4" fill="#28C840"/>
-<rect x="58" y="7" width="246" height="16" rx="8" fill="#12161D" stroke="#30363D" stroke-opacity="0.8"/>
+<rect x="58" y="7" width="246" height="16" rx="8" fill="#0D1117" stroke="#30363D" stroke-opacity="0.8"/>
 <rect x="68" y="14.5" width="7" height="5.5" rx="1.2" fill="#9198A1"/>
 <path d="M69.5 14.5 V12.8 a2 2 0 0 1 4 0 V14.5" fill="none" stroke="#9198A1" stroke-width="1.2"/>
 <text x="81" y="18.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#9198A1">github.com/cdrrazan/Boardly-ruby</text>
 
-  <rect x="40" y="0" width="240" height="1.2" fill="url(#h-boardly-ruby)"/>
 </g>
-<rect x="0.6" y="0.6" width="318.8" height="210.8" rx="17.4" fill="none" stroke="url(#e-boardly-ruby)" stroke-width="1.2"/>
+<rect x="0.5" y="0.5" width="319" height="211" rx="5.5" fill="none" stroke="#30363D"/>
 <g transform="translate(0 30)">
 <svg x="20" y="22" width="44" height="44" viewBox="0 0 64 64">
   <defs>
@@ -65,14 +36,14 @@
   <path d="M40 44.5l4.5 4.5L54 39.5" fill="none" stroke="#0b0d12" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 <text x="76" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#E6EDF3">Boardly (Ruby)</text>
-<text x="76" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#8B7BFF">OPEN SOURCE</text>
-<circle cx="288" cy="34" r="13" fill="#8B7BFF" fill-opacity="0.16" stroke="#8B7BFF" stroke-opacity="0.35"/>
-<path d="M283.5 38.5 L292.5 29.5 M286 29.5 H292.5 V36" stroke="#8B7BFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#9198A1">OPEN SOURCE</text>
+<circle cx="288" cy="34" r="13" fill="#151B23" stroke="#30363D"/>
+<path d="M283.5 38.5 L292.5 29.5 M286 29.5 H292.5 V36" stroke="#9198A1" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
 <text x="20" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3" fill-opacity="0.88">The Ruby edition of the Boardly action.</text>
-<rect x="20" y="137" width="280" height="1" fill="url(#d-boardly-ruby)"/>
-<rect x="20" y="150" width="46" height="22" rx="11" fill="#8B7BFF" fill-opacity="0.16" stroke="#8B7BFF" stroke-opacity="0.35"/>
-<text x="43.0" y="165" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#E6EDF3" fill-opacity="0.8">Ruby</text>
-<rect x="72" y="150" width="106" height="22" rx="11" fill="#8B7BFF" fill-opacity="0.16" stroke="#8B7BFF" stroke-opacity="0.35"/>
-<text x="125.0" y="165" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#E6EDF3" fill-opacity="0.8">GitHub Action</text>
+<rect x="20" y="137" width="280" height="1" fill="#30363D"/>
+<rect x="20" y="150" width="46" height="22" rx="11" fill="#151B23" stroke="#30363D"/>
+<text x="43.0" y="165" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9198A1">Ruby</text>
+<rect x="72" y="150" width="106" height="22" rx="11" fill="#151B23" stroke="#30363D"/>
+<text x="125.0" y="165" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9198A1">GitHub Action</text>
 </g></g></svg>

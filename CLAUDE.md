@@ -10,7 +10,7 @@ Layout:
 
 - `README.md`: the profile page.
 - `assets/cards/{light,dark}/*.svg`: one project card per project, a light and a dark version. These are generated, so don't hand-edit them.
-- `assets/logos/`: each project's own logo, copied from its app repo, as SVG or PNG (PNGs are downscaled to 96px). It's set with `logo:`. Add `backed: true` when the logo has no background of its own, and it gets a neutral tile. The card's `color` should match the logo.
+- `assets/logos/`: each project's own logo, copied from its app repo, as SVG or PNG (PNGs are downscaled to 96px). It's set with `logo:`. Add `backed: true` when the logo has no background of its own, and it gets a neutral tile. Cards are plain GitHub-style boxes; a project's `color` only fills its tile when it falls back to a stack icon.
 - `assets/icons/*.svg`: fallback tech-stack marks (`icon:`) for projects without a logo, from Simple Icons (CC0, simpleicons.org).
 - `scripts/build_cards.rb`: builds the cards from its `PROJECTS` list. It needs Ruby and nothing beyond the standard library.
 
