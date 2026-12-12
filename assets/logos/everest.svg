@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Everest">
+  <rect width="512" height="512" rx="96" fill="#0b0f14"/>
+  <path d="M96 384 L216 176 L296 312 L336 248 L416 384 Z" fill="#4ea1ff"/>
+  <path d="M216 176 L256 244 L232 286 L184 232 Z" fill="#e6edf3"/>
+</svg>

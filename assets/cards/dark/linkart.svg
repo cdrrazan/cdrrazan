@@ -3,19 +3,21 @@
 <defs>
   <clipPath id="c-linkart"><rect x="1" y="1" width="318" height="170" rx="16"/></clipPath>
   <radialGradient id="g-linkart" cx="1" cy="0" r="1">
-    <stop offset="0" stop-color="#7C3AED" stop-opacity="0.22"/>
-    <stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+    <stop offset="0" stop-color="#E6B422" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#E6B422" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <rect x="1" y="1" width="318" height="170" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
 <g clip-path="url(#c-linkart)">
   <rect x="0" y="0" width="320" height="172" fill="url(#g-linkart)"/>
-  <rect x="0" y="0" width="320" height="4" fill="#7C3AED"/>
+  <rect x="0" y="0" width="320" height="4" fill="#E6B422"/>
 </g>
-<rect x="20" y="20" width="40" height="40" rx="10" fill="#7C3AED" stroke="#30363D"/>
-<path transform="translate(28 28) scale(1)" d="M.741 19.365h8.36s-1.598-7.291 3.693-10.243l.134-.066c1.286-.637 4.907-2.431 10.702 1.854.19-.159.37-.286.37-.286s-5.503-5.492-11.63-4.878c-3.079.275-6.867 3.079-9.09 6.783C1.058 16.233.741 19.365.741 19.365Zm8.804-.783a10.682 10.682 0 0 1-.127-1.333l1.143.412c.063.498.159.963.254 1.376l-1.27-.455Zm-7.799-4.317L.529 13.82c-.201.455-.423.984-.529 1.27l1.217.444c.137-.359.36-.878.529-1.269Zm7.831.296.857.677c.042-.413.116-.825.222-1.238l-.762-.603c-.137.391-.233.783-.317 1.164Zm2.042-2.646-.508-.762c.191-.243.413-.486.656-.709l.476.72a5.958 5.958 0 0 0-.624.751ZM4.19 8.878l.752.656c-.254.265-.498.551-.72.836l-.815-.698c.244-.265.508-.529.783-.794Zm9.799 1.027-.243-.73c.265-.117.571-.233.931-.339l.233.698a6.82 6.82 0 0 0-.921.371Zm3.122-.656.042-.667c.339.021.688.064 1.048.138l-.042.656a5.859 5.859 0 0 0-1.048-.127ZM8.942 6.392l-.476-.731c-.265.138-.54.286-.826.455l.487.741c.275-.169.54-.328.815-.465Zm9.217-.053.042-.709c-.095-.053-.36-.18-1.026-.371l-.043.699c.349.116.688.243 1.027.381ZM13.238 5.28h.106l-.212-.645c-.328 0-.666.021-1.016.063l.201.625a8.87 8.87 0 0 1 .921-.043Z" fill="#FFFFFF"/>
+<svg x="20" y="20" width="40" height="40" viewBox="0 0 24 24">
+  <rect width="24" height="24" rx="6.5" fill="#141310"/>
+  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" fill="#FFD84D" transform="translate(12 12) scale(0.62) translate(-12 -12)"/>
+</svg>
 <text x="72" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#E6EDF3">Linkart</text>
-<text x="72" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="#7C3AED">APP</text>
+<text x="72" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="#E6B422">APP</text>
 
 <text x="20" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">Unlimited link-in-bio pages on your own</text>
 <text x="20" y="111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">domain.</text>

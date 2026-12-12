@@ -8,8 +8,10 @@
 #
 #   ruby scripts/build_cards.rb
 #
-# Tile logos are Simple Icons (CC0, https://simpleicons.org) stored in
-# assets/icons/<slug>.svg; to add one, download it there and set `icon:`.
+# Tile logos: a project's own logo from assets/logos/ (`logo:`, SVG or PNG)
+# wins; set `backed: true` when the logo has no background of its own. Without
+# one, the card falls back to its tech-stack mark from assets/icons/ (`icon:`,
+# Simple Icons, CC0, https://simpleicons.org).
 #
 # The script rewrites assets/cards/{light,dark}/*.svg and the card blocks in
 # README.md between the <!-- cards:<section> --> markers. Stdlib only.
@@ -24,26 +26,26 @@ PROJECTS = {
   "apps" => {
     kind: "App",
     items: [
-      { name: "Trackaru", icon: "react",   color: "#3B82F6", stack: %w[React Supabase], pitch: "Every subscription in one place — never miss a payment." },
-      { name: "Trovaru", icon: "rubyonrails",    color: "#059669", stack: %w[Rails],          pitch: "Domain & SSL ops across every registrar, one dashboard." },
+      { name: "Trackaru", logo: "trackaru.svg", backed: true, icon: "react",   color: "#8B5CF6", stack: %w[React Supabase], pitch: "Every subscription in one place — never miss a payment." },
+      { name: "Trovaru", logo: "trovaru.png", icon: "rubyonrails",    color: "#0F6E56", stack: %w[Rails],          pitch: "Domain & SSL ops across every registrar, one dashboard." },
       { name: "ColumnBird", icon: "rubyonrails", color: "#1D9BF0", stack: %w[Rails],          pitch: "Keyboard-first social media dashboard, every stream side by side." },
-      { name: "Linkaru", icon: "typescript",    color: "#D97706", stack: %w[TypeScript],     pitch: "Short links, analytics, and QR codes." },
-      { name: "Linkart", icon: "rubyonrails",    color: "#7C3AED", stack: %w[Rails],          pitch: "Unlimited link-in-bio pages on your own domain." },
-      { name: "Keeparu", icon: "rubyonrails",    color: "#E11D48", stack: %w[Rails],          pitch: "A private writing vault — publish an entry when you choose." },
+      { name: "Linkaru", logo: "linkaru.png", icon: "typescript",    color: "#C85C3B", stack: %w[TypeScript],     pitch: "Short links, analytics, and QR codes." },
+      { name: "Linkart", logo: "linkart.svg", icon: "rubyonrails",    color: "#E6B422", stack: %w[Rails],          pitch: "Unlimited link-in-bio pages on your own domain." },
+      { name: "Keeparu", logo: "keeparu.svg", icon: "rubyonrails",    color: "#4F46E5", stack: %w[Rails],          pitch: "A private writing vault — publish an entry when you choose." },
       { name: "devis.im", icon: "ruby",   color: "#0EA5E9", stack: %w[Ruby],           pitch: "Claim a free name.devis.im subdomain and email alias." },
-      { name: "Roost", icon: "go",      color: "#0891B2", stack: %w[Go],             pitch: "Local apps live on your own domain, from one config file." },
-      { name: "Kamandar", icon: "ruby",   color: "#111827", stack: %w[Ruby],           pitch: "Personal GitHub command center." },
-      { name: "Everest", icon: "typescript",    color: "#0F766E", stack: %w[TypeScript],     pitch: "Personal Jarvis-style voice assistant OS." },
-      { name: "PasteN", icon: "rubyonrails",     color: "#EA580C", stack: %w[Rails],          pitch: "End-to-end encrypted pastebin. One view, then gone." },
-      { name: "Kromab", icon: "cloudflare",     color: "#475569", stack: ["Cloudflare Pages"], pitch: "Self-hosted bookmarks, entirely on Cloudflare Pages." }
+      { name: "Roost", logo: "fleet.svg", icon: "go",      color: "#5B54E6", stack: %w[Go],             pitch: "Local apps live on your own domain, from one config file." },
+      { name: "Kamandar", logo: "kamandar.png", backed: true, icon: "ruby",   color: "#A0603F", stack: %w[Ruby],           pitch: "Personal GitHub command center." },
+      { name: "Everest", logo: "everest.svg", icon: "typescript",    color: "#4EA1FF", stack: %w[TypeScript],     pitch: "Personal Jarvis-style voice assistant OS." },
+      { name: "PasteN", logo: "pasten.svg", icon: "rubyonrails",     color: "#4560FF", stack: %w[Rails],          pitch: "End-to-end encrypted pastebin. One view, then gone." },
+      { name: "Kromab", logo: "kromab.svg", icon: "cloudflare",     color: "#4F46E5", stack: ["Cloudflare Pages"], pitch: "Self-hosted bookmarks, entirely on Cloudflare Pages." }
     ]
   },
   "tools" => {
     kind: "Open source",
     items: [
       { name: "Keel", icon: "gnubash",           color: "#334155", stack: %w[Bash],                  url: "https://github.com/cdrrazan/Keel",         pitch: "Keep a codebase trustworthy after thousands of AI-agent edits." },
-      { name: "Boardly", icon: "githubactions",        color: "#2088FF", stack: ["GitHub Action"],         url: "https://boardly-gh.pages.dev",             pitch: "Config-driven GitHub Action for GitHub Projects." },
-      { name: "Boardly (Ruby)", icon: "ruby", color: "#CC342D", stack: ["Ruby", "GitHub Action"], url: "https://github.com/cdrrazan/Boardly-ruby", pitch: "The Ruby edition of the Boardly action." }
+      { name: "Boardly", logo: "boardly.svg", icon: "githubactions",        color: "#8B7BFF", stack: ["GitHub Action"],         url: "https://boardly-gh.pages.dev",             pitch: "Config-driven GitHub Action for GitHub Projects." },
+      { name: "Boardly (Ruby)", logo: "boardly.svg", icon: "ruby", color: "#8B7BFF", stack: ["Ruby", "GitHub Action"], url: "https://github.com/cdrrazan/Boardly-ruby", pitch: "The Ruby edition of the Boardly action." }
     ]
   },
   "themes" => {
@@ -51,7 +53,7 @@ PROJECTS = {
     items: [
       { name: "showARU", icon: "jekyll",   color: "#F59E0B", stack: %w[Jekyll], url: "https://showaru.theme.rsynk.com",   pitch: "A fast and minimal link hub theme." },
       { name: "Prasad", icon: "jekyll",    color: "#0D9488", stack: %w[Jekyll], url: "https://prasad.theme.rsynk.com",    pitch: "Portfolio and blog theme for developers." },
-      { name: "Fleet", icon: "html5",     color: "#1E293B", stack: %w[HTML],   url: "https://fleet.theme.rsynk.com",     pitch: "Zero-build admin dashboard for self-hosted app fleets." },
+      { name: "Fleet", logo: "fleet.svg", icon: "html5",     color: "#5B54E6", stack: %w[HTML],   url: "https://fleet.theme.rsynk.com",     pitch: "Zero-build admin dashboard for self-hosted app fleets." },
       { name: "Bookaru", icon: "jekyll",   color: "#9333EA", stack: %w[Jekyll], url: "https://bookaru.theme.rsynk.com",   pitch: "Jekyll theme for selling your ebook." },
       { name: "Linkstack", icon: "jekyll", color: "#2563EB", stack: %w[Jekyll], url: "https://linkstack.theme.rsynk.com", pitch: "Jekyll link-in-bio theme." }
     ]
@@ -80,6 +82,46 @@ def icon_path(slug)
   raise "Missing icon #{file}" unless File.exist?(file)
 
   File.read(file)[/<path d="([^"]+)"/, 1] || raise("No <path> in #{file}")
+end
+
+# The tile at the card's top-left: the project's own logo when it has one,
+# otherwise its white stack mark on a brand-colour square.
+#
+# @param project [Hash] entry from PROJECTS
+# @param palette [Hash] entry from THEMES
+# @param id [String] card slug, used to keep SVG ids unique
+# @return [String] SVG markup for a 40×40 tile at (20, 20)
+def tile_svg(project, palette, id)
+  unless project[:logo]
+    return <<~TILE
+      <rect x="20" y="20" width="40" height="40" rx="10" fill="#{project[:color]}" stroke="#{palette[:border]}"/>
+      <path transform="translate(28 28)" d="#{icon_path(project[:icon])}" fill="#FFFFFF"/>
+    TILE
+  end
+
+  file = File.join(ROOT, "assets/logos", project[:logo])
+  raise "Missing logo #{file}" unless File.exist?(file)
+
+  # Logos without their own background sit on a neutral tile, inset so they don't touch the edge.
+  backing = %(<rect x="20" y="20" width="40" height="40" rx="10" fill="#{palette[:chip_bg]}" stroke="#{palette[:border]}"/>)
+  x, y, size = project[:backed] ? [27, 27, 26] : [20, 20, 40]
+
+  logo = if file.end_with?(".svg")
+    source = File.read(file)
+    view_box = source[/viewBox="([^"]+)"/, 1] || "0 0 #{source[/width="(\d+)"/, 1]} #{source[/height="(\d+)"/, 1]}"
+    root_attrs = source[/<svg([^>]*)>/m, 1].scan(/\s(fill|stroke|stroke-width|stroke-linecap|stroke-linejoin)="([^"]*)"/).map { |k, v| %( #{k}="#{v}") }.join
+    inner = source.sub(/\A.*?<svg[^>]*>/m, "").sub(%r{</svg>\s*\z}m, "").gsub(/<!--.*?-->/m, "")
+    # Card SVGs are standalone documents, but prefix the logo's ids anyway so they can't collide with ours.
+    inner = inner.gsub(/id="([^"]+)"/) { %(id="#{id}-#{Regexp.last_match(1)}") }.gsub(/url\(#([^)]+)\)/) { "url(##{id}-#{Regexp.last_match(1)})" }
+    %(<svg x="#{x}" y="#{y}" width="#{size}" height="#{size}" viewBox="#{view_box}"#{root_attrs}>#{inner}</svg>)
+  else
+    # GitHub serves card SVGs as images, which can't load other files, so PNG logos are inlined.
+    data = [File.binread(file)].pack("m0")
+    %(<clipPath id="lc-#{id}"><rect x="#{x}" y="#{y}" width="#{size}" height="#{size}" rx="10"/></clipPath>) +
+      %(<image x="#{x}" y="#{y}" width="#{size}" height="#{size}" clip-path="url(#lc-#{id})" href="data:image/png;base64,#{data}"/>)
+  end
+
+  project[:backed] ? "#{backing}\n#{logo}" : logo
 end
 
 # @param name [String] project name
@@ -174,8 +216,7 @@ def card_svg(project, kind, palette)
       <rect x="0" y="0" width="#{WIDTH}" height="#{HEIGHT}" fill="url(#g-#{id})"/>
       <rect x="0" y="0" width="#{WIDTH}" height="4" fill="#{color}"/>
     </g>
-    <rect x="20" y="20" width="40" height="40" rx="10" fill="#{color}" stroke="#{palette[:border]}"/>
-    <path transform="translate(28 28) scale(1)" d="#{icon_path(project[:icon])}" fill="#FFFFFF"/>
+    #{tile_svg(project, palette, id)}
     <text x="72" y="37" font-family="#{FONT}" font-size="18" font-weight="700" fill="#{palette[:text]}">#{e.(project[:name])}</text>
     <text x="72" y="55" font-family="#{FONT}" font-size="11" font-weight="600" letter-spacing="0.6" fill="#{label_color}">#{e.(kind.upcase)}</text>
     #{arrow}
