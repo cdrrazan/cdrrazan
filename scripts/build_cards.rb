@@ -1,0 +1,201 @@
+# frozen_string_literal: true
+
+# Builds the project cards shown on the GitHub profile README.
+#
+# GitHub strips CSS from profile READMEs, so each card is a standalone SVG
+# (one light, one dark) that README.md shows through a <picture> element.
+# Edit PROJECTS below, then run:
+#
+#   ruby scripts/build_cards.rb
+#
+# The script rewrites assets/cards/{light,dark}/*.svg and the card blocks in
+# README.md between the <!-- cards:<section> --> markers. Stdlib only.
+
+require "cgi"
+require "fileutils"
+
+ROOT = File.expand_path("..", __dir__)
+
+# Each section maps to a README marker pair: <!-- cards:apps --> ... <!-- /cards:apps -->
+PROJECTS = {
+  "apps" => {
+    kind: "App",
+    items: [
+      { name: "Trackaru",   color: "#3B82F6", stack: %w[React Supabase], pitch: "Every subscription in one place — never miss a payment." },
+      { name: "Trovaru",    color: "#059669", stack: %w[Rails],          pitch: "Domain & SSL ops across every registrar, one dashboard." },
+      { name: "ColumnBird", color: "#1D9BF0", stack: %w[Rails],          pitch: "Keyboard-first social media dashboard, every stream side by side." },
+      { name: "Linkaru",    color: "#D97706", stack: %w[TypeScript],     pitch: "Short links, analytics, and QR codes." },
+      { name: "Linkart",    color: "#7C3AED", stack: %w[Rails],          pitch: "Unlimited link-in-bio pages on your own domain." },
+      { name: "Keeparu",    color: "#E11D48", stack: %w[Rails],          pitch: "A private writing vault — publish an entry when you choose." },
+      { name: "devis.im",   color: "#0EA5E9", stack: %w[Ruby],           pitch: "Claim a free name.devis.im subdomain and email alias." },
+      { name: "Roost",      color: "#0891B2", stack: %w[Go],             pitch: "Local apps live on your own domain, from one config file." },
+      { name: "Kamandar",   color: "#111827", stack: %w[Ruby],           pitch: "Personal GitHub command center." },
+      { name: "Everest",    color: "#0F766E", stack: %w[TypeScript],     pitch: "Personal Jarvis-style voice assistant OS." },
+      { name: "PasteN",     color: "#EA580C", stack: %w[Rails],          pitch: "End-to-end encrypted pastebin. One view, then gone." },
+      { name: "Kromab",     color: "#475569", stack: ["Cloudflare Pages"], pitch: "Self-hosted bookmarks, entirely on Cloudflare Pages." }
+    ]
+  },
+  "tools" => {
+    kind: "Open source",
+    items: [
+      { name: "Keel",           color: "#334155", stack: %w[Bash],                  url: "https://github.com/cdrrazan/Keel",         pitch: "Keep a codebase trustworthy after thousands of AI-agent edits." },
+      { name: "Boardly",        color: "#2088FF", stack: ["GitHub Action"],         url: "https://boardly-gh.pages.dev",             pitch: "Config-driven GitHub Action for GitHub Projects." },
+      { name: "Boardly (Ruby)", color: "#CC342D", stack: ["Ruby", "GitHub Action"], url: "https://github.com/cdrrazan/Boardly-ruby", pitch: "The Ruby edition of the Boardly action." }
+    ]
+  },
+  "themes" => {
+    kind: "Theme",
+    items: [
+      { name: "showARU",   color: "#F59E0B", stack: %w[Jekyll], url: "https://showaru.theme.rsynk.com",   pitch: "A fast and minimal link hub theme." },
+      { name: "Prasad",    color: "#0D9488", stack: %w[Jekyll], url: "https://prasad.theme.rsynk.com",    pitch: "Portfolio and blog theme for developers." },
+      { name: "Fleet",     color: "#1E293B", stack: %w[HTML],   url: "https://fleet.theme.rsynk.com",     pitch: "Zero-build admin dashboard for self-hosted app fleets." },
+      { name: "Bookaru",   color: "#9333EA", stack: %w[Jekyll], url: "https://bookaru.theme.rsynk.com",   pitch: "Jekyll theme for selling your ebook." },
+      { name: "Linkstack", color: "#2563EB", stack: %w[Jekyll], url: "https://linkstack.theme.rsynk.com", pitch: "Jekyll link-in-bio theme." }
+    ]
+  }
+}.freeze
+
+# Palettes follow GitHub's own light and dark themes so cards blend into the page.
+THEMES = {
+  "light" => { bg: "#FFFFFF", border: "#D0D7DE", text: "#1F2328", muted: "#59636E", chip_bg: "#F6F8FA", chip_border: "#D0D7DE", glow: 0.10 },
+  "dark"  => { bg: "#161B22", border: "#30363D", text: "#E6EDF3", muted: "#9198A1", chip_bg: "#21262D", chip_border: "#30363D", glow: 0.22 }
+}.freeze
+
+WIDTH = 320
+HEIGHT = 172
+FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+PITCH_CHARS = 39 # SVG has no text wrapping; ~39 chars of 14px text fit the card width
+
+# @param name [String] project name
+# @return [String] file-safe slug, e.g. "Boardly (Ruby)" -> "boardly-ruby"
+def slug(name)
+  name.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "")
+end
+
+# Greedy word wrap, because SVG <text> does not wrap on its own.
+#
+# @param text [String]
+# @param max [Integer] max characters per line
+# @return [Array<String>] at most two lines
+def wrap(text, max)
+  lines = text.split.each_with_object([""]) do |word, acc|
+    candidate = acc.last.empty? ? word : "#{acc.last} #{word}"
+    candidate.length <= max ? acc[-1] = candidate : acc << word
+  end
+  raise "Pitch too long for two lines: #{text}" if lines.size > 2
+
+  lines
+end
+
+# WCAG relative luminance of a "#RRGGBB" colour.
+#
+# @param hex [String]
+# @return [Float] 0.0 (black) to 1.0 (white)
+def luminance(hex)
+  r, g, b = hex.delete("#").scan(/../).map { |c| c.to_i(16) / 255.0 }.map do |c|
+    c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055)**2.4
+  end
+  (0.2126 * r) + (0.7152 * g) + (0.0722 * b)
+end
+
+# @return [Float] WCAG contrast ratio between two colours
+def contrast(a, b)
+  hi, lo = [luminance(a), luminance(b)].minmax.reverse
+  (hi + 0.05) / (lo + 0.05)
+end
+
+# Monospace chips are 12px, so width tracks character count closely.
+#
+# @param label [String]
+# @return [Integer] chip width in px
+def chip_width(label)
+  (label.length * 6.7).round + 18
+end
+
+# @param project [Hash] entry from PROJECTS
+# @param kind [String] section label shown under the name
+# @param palette [Hash] entry from THEMES
+# @return [String] SVG document
+def card_svg(project, kind, palette)
+  id = slug(project[:name])
+  color = project[:color]
+  e = ->(s) { CGI.escapeHTML(s) }
+  # Dark brand colours (e.g. Kamandar's near-black) vanish on the dark card, so fall back to muted text below 3:1.
+  label_color = contrast(color, palette[:bg]) >= 3 ? color : palette[:muted]
+
+  chips_x = 20
+  chips = project[:stack].map do |label|
+    w = chip_width(label)
+    svg = <<~CHIP
+      <rect x="#{chips_x}" y="128" width="#{w}" height="24" rx="12" fill="#{palette[:chip_bg]}" stroke="#{palette[:chip_border]}"/>
+      <text x="#{chips_x + (w / 2.0)}" y="144" text-anchor="middle" font-family="#{MONO}" font-size="11" fill="#{palette[:muted]}">#{e.(label)}</text>
+    CHIP
+    chips_x += w + 6
+    svg
+  end.join
+
+  pitch = wrap(project[:pitch], PITCH_CHARS).each_with_index.map do |line, i|
+    %(<text x="20" y="#{92 + (i * 19)}" font-family="#{FONT}" font-size="14" fill="#{palette[:text]}">#{e.(line)}</text>)
+  end.join("\n")
+
+  # Linked cards get an arrow so it's obvious they're clickable; app repos are private.
+  arrow = if project[:url]
+    %(<path d="M286 30 L296 20 M288 20 H296 V28" stroke="#{palette[:muted]}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>)
+  end
+
+  <<~SVG
+    <svg xmlns="http://www.w3.org/2000/svg" width="#{WIDTH}" height="#{HEIGHT}" viewBox="0 0 #{WIDTH} #{HEIGHT}" role="img" aria-labelledby="t-#{id}">
+    <title id="t-#{id}">#{e.(project[:name])}: #{e.(project[:pitch])}</title>
+    <defs>
+      <clipPath id="c-#{id}"><rect x="1" y="1" width="#{WIDTH - 2}" height="#{HEIGHT - 2}" rx="16"/></clipPath>
+      <radialGradient id="g-#{id}" cx="1" cy="0" r="1">
+        <stop offset="0" stop-color="#{color}" stop-opacity="#{palette[:glow]}"/>
+        <stop offset="1" stop-color="#{color}" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect x="1" y="1" width="#{WIDTH - 2}" height="#{HEIGHT - 2}" rx="16" fill="#{palette[:bg]}" stroke="#{palette[:border]}" stroke-width="1.5"/>
+    <g clip-path="url(#c-#{id})">
+      <rect x="0" y="0" width="#{WIDTH}" height="#{HEIGHT}" fill="url(#g-#{id})"/>
+      <rect x="0" y="0" width="#{WIDTH}" height="4" fill="#{color}"/>
+    </g>
+    <rect x="20" y="20" width="40" height="40" rx="10" fill="#{color}" stroke="#{palette[:border]}"/>
+    <text x="40" y="47" text-anchor="middle" font-family="#{FONT}" font-size="20" font-weight="700" fill="#FFFFFF">#{e.(project[:name][0].upcase)}</text>
+    <text x="72" y="37" font-family="#{FONT}" font-size="18" font-weight="700" fill="#{palette[:text]}">#{e.(project[:name])}</text>
+    <text x="72" y="55" font-family="#{FONT}" font-size="11" font-weight="600" letter-spacing="0.6" fill="#{label_color}">#{e.(kind.upcase)}</text>
+    #{arrow}
+    #{pitch}
+    #{chips}</svg>
+  SVG
+end
+
+# @param project [Hash]
+# @return [String] README markup: light/dark <picture>, wrapped in a link when the project has a URL
+def card_html(project)
+  file = "#{slug(project[:name])}.svg"
+  alt = "#{project[:name]}: #{project[:pitch]}"
+  picture = %(<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/#{file}"><img src="assets/cards/light/#{file}" width="32%" alt="#{CGI.escapeHTML(alt)}"></picture>)
+  project[:url] ? %(<a href="#{project[:url]}">#{picture}</a>) : picture
+end
+
+THEMES.each_key { |t| FileUtils.mkdir_p(File.join(ROOT, "assets/cards", t)) }
+
+readme_path = File.join(ROOT, "README.md")
+readme = File.read(readme_path)
+
+PROJECTS.each do |section, config|
+  config[:items].each do |project|
+    THEMES.each do |theme, palette|
+      File.write(File.join(ROOT, "assets/cards", theme, "#{slug(project[:name])}.svg"), card_svg(project, config[:kind], palette))
+    end
+  end
+
+  block = %(<p align="center">\n#{config[:items].map { |p| card_html(p) }.join("\n")}\n</p>)
+  pattern = /<!-- cards:#{section} -->.*?<!-- \/cards:#{section} -->/m
+  raise "README is missing the <!-- cards:#{section} --> markers" unless readme.match?(pattern)
+
+  readme = readme.sub(pattern) { "<!-- cards:#{section} -->\n#{block}\n<!-- /cards:#{section} -->" }
+end
+
+File.write(readme_path, readme)
+puts "Built #{PROJECTS.values.sum { |c| c[:items].size }} cards × #{THEMES.size} themes"

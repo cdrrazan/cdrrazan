@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="172" viewBox="0 0 320 172" role="img" aria-labelledby="t-kromab">
+<title id="t-kromab">Kromab: Self-hosted bookmarks, entirely on Cloudflare Pages.</title>
+<defs>
+  <clipPath id="c-kromab"><rect x="1" y="1" width="318" height="170" rx="16"/></clipPath>
+  <radialGradient id="g-kromab" cx="1" cy="0" r="1">
+    <stop offset="0" stop-color="#475569" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#475569" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x="1" y="1" width="318" height="170" rx="16" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5"/>
+<g clip-path="url(#c-kromab)">
+  <rect x="0" y="0" width="320" height="172" fill="url(#g-kromab)"/>
+  <rect x="0" y="0" width="320" height="4" fill="#475569"/>
+</g>
+<rect x="20" y="20" width="40" height="40" rx="10" fill="#475569" stroke="#D0D7DE"/>
+<text x="40" y="47" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">K</text>
+<text x="72" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2328">Kromab</text>
+<text x="72" y="55" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="0.6" fill="#475569">APP</text>
+
+<text x="20" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1F2328">Self-hosted bookmarks, entirely on</text>
+<text x="20" y="111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1F2328">Cloudflare Pages.</text>
+<rect x="20" y="128" width="125" height="24" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
+<text x="82.5" y="144" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#59636E">Cloudflare Pages</text>
+</svg>
