@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="332" height="196" viewBox="0 0 332 196" role="img" aria-labelledby="t-everest">
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="226" viewBox="0 0 332 226" role="img" aria-labelledby="t-everest">
 <title id="t-everest">Everest: Personal Jarvis-style voice assistant OS.</title>
 <defs>
-  <clipPath id="c-everest"><rect width="320" height="182" rx="18"/></clipPath>
+  <clipPath id="c-everest"><rect width="320" height="212" rx="18"/></clipPath>
   <filter id="s-everest" x="-10%" y="-10%" width="120%" height="130%">
     <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#1F2328" flood-opacity="0.1"/>
   </filter>
@@ -30,13 +30,24 @@
   </linearGradient>
 </defs>
 <g transform="translate(6 4)">
-<rect width="320" height="182" rx="18" fill="#FFFFFF" filter="url(#s-everest)"/>
+<rect width="320" height="212" rx="18" fill="#FFFFFF" filter="url(#s-everest)"/>
 <g clip-path="url(#c-everest)">
-  <rect width="320" height="182" fill="url(#g-everest)"/>
-  <rect width="320" height="182" fill="url(#m-everest)"/>
+  <rect width="320" height="212" fill="url(#g-everest)"/>
+  <rect width="320" height="212" fill="url(#m-everest)"/>
+  <rect width="320" height="30" fill="#F6F8FA" fill-opacity="0.6"/>
+<rect y="29" width="320" height="1" fill="#D0D7DE" fill-opacity="0.7"/>
+<circle cx="20" cy="15" r="4" fill="#FF5F57"/>
+<circle cx="32" cy="15" r="4" fill="#FEBC2E"/>
+<circle cx="44" cy="15" r="4" fill="#28C840"/>
+<rect x="58" y="7" width="246" height="16" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-opacity="0.8"/>
+<rect x="68" y="14.5" width="7" height="5.5" rx="1.2" fill="#59636E"/>
+<path d="M69.5 14.5 V12.8 a2 2 0 0 1 4 0 V14.5" fill="none" stroke="#59636E" stroke-width="1.2"/>
+<text x="81" y="18.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#59636E">private</text>
+
   <rect x="40" y="0" width="240" height="1.2" fill="url(#h-everest)"/>
 </g>
-<rect x="0.6" y="0.6" width="318.8" height="180.8" rx="17.4" fill="none" stroke="url(#e-everest)" stroke-width="1.2"/>
+<rect x="0.6" y="0.6" width="318.8" height="210.8" rx="17.4" fill="none" stroke="url(#e-everest)" stroke-width="1.2"/>
+<g transform="translate(0 30)">
 <svg x="20" y="22" width="44" height="44" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="96" fill="#0b0f14"/>
   <path d="M96 384 L216 176 L296 312 L336 248 L416 384 Z" fill="#4ea1ff"/>
@@ -50,4 +61,4 @@
 <rect x="20" y="137" width="280" height="1" fill="url(#d-everest)"/>
 <rect x="20" y="150" width="86" height="22" rx="11" fill="#4EA1FF" fill-opacity="0.08" stroke="#4EA1FF" stroke-opacity="0.35"/>
 <text x="63.0" y="165" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#1F2328" fill-opacity="0.8">TypeScript</text>
-</g></svg>
+</g></g></svg>

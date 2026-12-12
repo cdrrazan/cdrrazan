@@ -72,7 +72,8 @@ THEMES = {
 }.freeze
 
 CARD_W = 320
-CARD_H = 182
+BAR_H = 30 # browser-style URL bar across the top of each card
+CARD_H = 182 + BAR_H
 PAD_X = 6 # canvas margin around the card for the drop shadow
 PAD_TOP = 4
 PAD_BOTTOM = 10
@@ -225,6 +226,24 @@ def card_svg(project, kind, palette)
     ARROW
   end
 
+  # URL bar: linked projects show their address; app repos are private, so they show a lock instead of a made-up domain.
+  address = project[:url] ? project[:url].sub(%r{\Ahttps?://}, "").chomp("/") : "private"
+  pill_x = 58
+  pill_w = w - pill_x - 16
+  lock = <<~LOCK
+    <rect x="#{pill_x + 10}" y="#{14.5}" width="7" height="5.5" rx="1.2" fill="#{palette[:muted]}"/>
+    <path d="M#{pill_x + 11.5} 14.5 V12.8 a2 2 0 0 1 4 0 V14.5" fill="none" stroke="#{palette[:muted]}" stroke-width="1.2"/>
+  LOCK
+  url_bar = <<~BAR
+    <rect width="#{w}" height="#{BAR_H}" fill="#{palette[:chip_bg]}" fill-opacity="0.6"/>
+    <rect y="#{BAR_H - 1}" width="#{w}" height="1" fill="#{palette[:border]}" fill-opacity="0.7"/>
+    <circle cx="20" cy="15" r="4" fill="#FF5F57"/>
+    <circle cx="32" cy="15" r="4" fill="#FEBC2E"/>
+    <circle cx="44" cy="15" r="4" fill="#28C840"/>
+    <rect x="#{pill_x}" y="7" width="#{pill_w}" height="16" rx="8" fill="#{palette[:bg]}" stroke="#{palette[:border]}" stroke-opacity="0.8"/>
+    #{lock}<text x="#{pill_x + 23}" y="18.6" font-family="#{FONT}" font-size="10" fill="#{palette[:muted]}">#{e.(address)}</text>
+  BAR
+
   <<~SVG
     <svg xmlns="http://www.w3.org/2000/svg" width="#{WIDTH}" height="#{HEIGHT}" viewBox="0 0 #{WIDTH} #{HEIGHT}" role="img" aria-labelledby="t-#{id}">
     <title id="t-#{id}">#{e.(project[:name])}: #{e.(project[:pitch])}</title>
@@ -262,16 +281,18 @@ def card_svg(project, kind, palette)
     <g clip-path="url(#c-#{id})">
       <rect width="#{w}" height="#{h}" fill="url(#g-#{id})"/>
       <rect width="#{w}" height="#{h}" fill="url(#m-#{id})"/>
+      #{url_bar}
       <rect x="40" y="0" width="#{w - 80}" height="1.2" fill="url(#h-#{id})"/>
     </g>
     <rect x="0.6" y="0.6" width="#{w - 1.2}" height="#{h - 1.2}" rx="17.4" fill="none" stroke="url(#e-#{id})" stroke-width="1.2"/>
+    <g transform="translate(0 #{BAR_H})">
     #{tile_svg(project, palette, id, at: [20, 22], size: 44)}
     <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}">#{e.(project[:name])}</text>
     <text x="76" y="60" font-family="#{FONT}" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#{label_color}">#{e.(kind.upcase)}</text>
     #{arrow}
     #{pitch}
     <rect x="20" y="137" width="#{w - 40}" height="1" fill="url(#d-#{id})"/>
-    #{chips}</g></svg>
+    #{chips}</g></g></svg>
   SVG
 end
 
