@@ -62,13 +62,22 @@ PROJECTS = {
 }.freeze
 
 # Palettes follow GitHub's own light and dark themes so cards blend into the page.
+# glow/mesh: brand-tint strength · edge: gradient-border strength · shine: top highlight ·
+# shadow: drop-shadow colour and opacity · chip_tint: brand fill behind stack chips.
 THEMES = {
-  "light" => { bg: "#FFFFFF", border: "#D0D7DE", text: "#1F2328", muted: "#59636E", chip_bg: "#F6F8FA", chip_border: "#D0D7DE", glow: 0.10 },
-  "dark"  => { bg: "#161B22", border: "#30363D", text: "#E6EDF3", muted: "#9198A1", chip_bg: "#21262D", chip_border: "#30363D", glow: 0.22 }
+  "light" => { bg: "#FFFFFF", border: "#D0D7DE", text: "#1F2328", muted: "#59636E", chip_bg: "#F6F8FA", chip_border: "#D0D7DE",
+               glow: 0.16, mesh: 0.07, edge: 0.85, shine: 0.9, shadow: ["#1F2328", 0.10], chip_tint: 0.08 },
+  "dark"  => { bg: "#12161D", border: "#30363D", text: "#E6EDF3", muted: "#9198A1", chip_bg: "#21262D", chip_border: "#30363D",
+               glow: 0.30, mesh: 0.12, edge: 0.95, shine: 0.22, shadow: ["#000000", 0.55], chip_tint: 0.16 }
 }.freeze
 
-WIDTH = 320
-HEIGHT = 172
+CARD_W = 320
+CARD_H = 182
+PAD_X = 6 # canvas margin around the card for the drop shadow
+PAD_TOP = 4
+PAD_BOTTOM = 10
+WIDTH = CARD_W + (PAD_X * 2)
+HEIGHT = CARD_H + PAD_TOP + PAD_BOTTOM
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 PITCH_CHARS = 39 # SVG has no text wrapping; ~39 chars of 14px text fit the card width
@@ -91,12 +100,16 @@ end
 # @param project [Hash] entry from PROJECTS
 # @param palette [Hash] entry from THEMES
 # @param id [String] card slug, used to keep SVG ids unique
-# @return [String] SVG markup for a 40×40 tile at (20, 20)
-def tile_svg(project, palette, id)
+# @param at [Array(Integer, Integer)] tile's top-left corner
+# @param size [Integer] tile edge length
+# @return [String] SVG markup for the tile
+def tile_svg(project, palette, id, at: [20, 20], size: 40)
+  tx, ty = at
+  radius = (size * 0.27).round(1)
   unless project[:logo]
     return <<~TILE
-      <rect x="20" y="20" width="40" height="40" rx="10" fill="#{project[:color]}" stroke="#{palette[:border]}"/>
-      <path transform="translate(28 28)" d="#{icon_path(project[:icon])}" fill="#FFFFFF"/>
+      <rect x="#{tx}" y="#{ty}" width="#{size}" height="#{size}" rx="#{radius}" fill="#{project[:color]}"/>
+      <path transform="translate(#{tx + (size * 0.2)} #{ty + (size * 0.2)}) scale(#{(size * 0.6 / 24.0).round(3)})" d="#{icon_path(project[:icon])}" fill="#FFFFFF"/>
     TILE
   end
 
@@ -104,8 +117,11 @@ def tile_svg(project, palette, id)
   raise "Missing logo #{file}" unless File.exist?(file)
 
   # Logos without their own background sit on a neutral tile, inset so they don't touch the edge.
-  backing = %(<rect x="20" y="20" width="40" height="40" rx="10" fill="#{palette[:chip_bg]}" stroke="#{palette[:border]}"/>)
-  x, y, size = project[:backed] ? [27, 27, 26] : [20, 20, 40]
+  backing = %(<rect x="#{tx}" y="#{ty}" width="#{size}" height="#{size}" rx="#{radius}" fill="#{palette[:chip_bg]}" stroke="#{palette[:border]}"/>)
+  inset = project[:backed] ? (size * 0.175).round(1) : 0
+  x = tx + inset
+  y = ty + inset
+  logo_size = size - (inset * 2)
 
   logo = if file.end_with?(".svg")
     source = File.read(file)
@@ -114,12 +130,12 @@ def tile_svg(project, palette, id)
     inner = source.sub(/\A.*?<svg[^>]*>/m, "").sub(%r{</svg>\s*\z}m, "").gsub(/<!--.*?-->/m, "")
     # Card SVGs are standalone documents, but prefix the logo's ids anyway so they can't collide with ours.
     inner = inner.gsub(/id="([^"]+)"/) { %(id="#{id}-#{Regexp.last_match(1)}") }.gsub(/url\(#([^)]+)\)/) { "url(##{id}-#{Regexp.last_match(1)})" }
-    %(<svg x="#{x}" y="#{y}" width="#{size}" height="#{size}" viewBox="#{view_box}"#{root_attrs}>#{inner}</svg>)
+    %(<svg x="#{x}" y="#{y}" width="#{logo_size}" height="#{logo_size}" viewBox="#{view_box}"#{root_attrs}>#{inner}</svg>)
   else
     # GitHub serves card SVGs as images, which can't load other files, so PNG logos are inlined.
     data = [File.binread(file)].pack("m0")
-    %(<clipPath id="lc-#{id}"><rect x="#{x}" y="#{y}" width="#{size}" height="#{size}" rx="10"/></clipPath>) +
-      %(<image x="#{x}" y="#{y}" width="#{size}" height="#{size}" clip-path="url(#lc-#{id})" href="data:image/png;base64,#{data}"/>)
+    %(<clipPath id="lc-#{id}"><rect x="#{x}" y="#{y}" width="#{logo_size}" height="#{logo_size}" rx="#{radius}"/></clipPath>) +
+      %(<image x="#{x}" y="#{y}" width="#{logo_size}" height="#{logo_size}" clip-path="url(#lc-#{id})" href="data:image/png;base64,#{data}"/>)
   end
 
   project[:backed] ? "#{backing}\n#{logo}" : logo
@@ -168,7 +184,7 @@ end
 # @param label [String]
 # @return [Integer] chip width in px
 def chip_width(label)
-  (label.length * 6.7).round + 18
+  (label.length * 6.6).round + 20
 end
 
 # @param project [Hash] entry from PROJECTS
@@ -179,50 +195,85 @@ def card_svg(project, kind, palette)
   id = slug(project[:name])
   color = project[:color]
   e = ->(s) { CGI.escapeHTML(s) }
-  # Dark brand colours (e.g. Kamandar's near-black) vanish on the dark card, so fall back to muted text below 3:1.
-  label_color = contrast(color, palette[:bg]) >= 3 ? color : palette[:muted]
+  # Brand colours that are too dark for the card (e.g. Kamandar's near-black on dark) fall back to
+  # muted text; 4.5:1 because the label is small.
+  label_color = contrast(color, palette[:bg]) >= 4.5 ? color : palette[:muted]
+  shadow_color, shadow_opacity = palette[:shadow]
+  w = CARD_W
+  h = CARD_H
 
   chips_x = 20
   chips = project[:stack].map do |label|
-    w = chip_width(label)
+    cw = chip_width(label)
     svg = <<~CHIP
-      <rect x="#{chips_x}" y="128" width="#{w}" height="24" rx="12" fill="#{palette[:chip_bg]}" stroke="#{palette[:chip_border]}"/>
-      <text x="#{chips_x + (w / 2.0)}" y="144" text-anchor="middle" font-family="#{MONO}" font-size="11" fill="#{palette[:muted]}">#{e.(label)}</text>
+      <rect x="#{chips_x}" y="150" width="#{cw}" height="22" rx="11" fill="#{color}" fill-opacity="#{palette[:chip_tint]}" stroke="#{color}" stroke-opacity="0.35"/>
+      <text x="#{chips_x + (cw / 2.0)}" y="165" text-anchor="middle" font-family="#{MONO}" font-size="11" font-weight="500" fill="#{palette[:text]}" fill-opacity="0.8">#{e.(label)}</text>
     CHIP
-    chips_x += w + 6
+    chips_x += cw + 6
     svg
   end.join
 
   pitch = wrap(project[:pitch], PITCH_CHARS).each_with_index.map do |line, i|
-    %(<text x="20" y="#{92 + (i * 19)}" font-family="#{FONT}" font-size="14" fill="#{palette[:text]}">#{e.(line)}</text>)
+    %(<text x="20" y="#{100 + (i * 19)}" font-family="#{FONT}" font-size="14" fill="#{palette[:text]}" fill-opacity="0.88">#{e.(line)}</text>)
   end.join("\n")
 
-  # Linked cards get an arrow so it's obvious they're clickable; app repos are private.
+  # Linked cards get a round arrow button so it's obvious they're clickable; app repos are private.
   arrow = if project[:url]
-    %(<path d="M286 30 L296 20 M288 20 H296 V28" stroke="#{palette[:muted]}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>)
+    <<~ARROW
+      <circle cx="288" cy="34" r="13" fill="#{color}" fill-opacity="#{palette[:chip_tint]}" stroke="#{color}" stroke-opacity="0.35"/>
+      <path d="M283.5 38.5 L292.5 29.5 M286 29.5 H292.5 V36" stroke="#{label_color}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ARROW
   end
 
   <<~SVG
     <svg xmlns="http://www.w3.org/2000/svg" width="#{WIDTH}" height="#{HEIGHT}" viewBox="0 0 #{WIDTH} #{HEIGHT}" role="img" aria-labelledby="t-#{id}">
     <title id="t-#{id}">#{e.(project[:name])}: #{e.(project[:pitch])}</title>
     <defs>
-      <clipPath id="c-#{id}"><rect x="1" y="1" width="#{WIDTH - 2}" height="#{HEIGHT - 2}" rx="16"/></clipPath>
-      <radialGradient id="g-#{id}" cx="1" cy="0" r="1">
+      <clipPath id="c-#{id}"><rect width="#{w}" height="#{h}" rx="18"/></clipPath>
+      <filter id="s-#{id}" x="-10%" y="-10%" width="120%" height="130%">
+        <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#{shadow_color}" flood-opacity="#{shadow_opacity}"/>
+      </filter>
+      <filter id="b-#{id}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+      <radialGradient id="g-#{id}" cx="0.92" cy="0" r="0.85">
         <stop offset="0" stop-color="#{color}" stop-opacity="#{palette[:glow]}"/>
         <stop offset="1" stop-color="#{color}" stop-opacity="0"/>
       </radialGradient>
+      <radialGradient id="m-#{id}" cx="0" cy="1" r="0.7">
+        <stop offset="0" stop-color="#{color}" stop-opacity="#{palette[:mesh]}"/>
+        <stop offset="1" stop-color="#{color}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="e-#{id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#{color}" stop-opacity="#{palette[:edge]}"/>
+        <stop offset="0.45" stop-color="#{palette[:border]}" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#{color}" stop-opacity="0.35"/>
+      </linearGradient>
+      <linearGradient id="h-#{id}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="#{palette[:shine]}"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="d-#{id}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#{color}" stop-opacity="0.45"/>
+        <stop offset="0.6" stop-color="#{palette[:border]}" stop-opacity="0.8"/>
+        <stop offset="1" stop-color="#{palette[:border]}" stop-opacity="0"/>
+      </linearGradient>
     </defs>
-    <rect x="1" y="1" width="#{WIDTH - 2}" height="#{HEIGHT - 2}" rx="16" fill="#{palette[:bg]}" stroke="#{palette[:border]}" stroke-width="1.5"/>
+    <g transform="translate(#{PAD_X} #{PAD_TOP})">
+    <rect width="#{w}" height="#{h}" rx="18" fill="#{palette[:bg]}" filter="url(#s-#{id})"/>
     <g clip-path="url(#c-#{id})">
-      <rect x="0" y="0" width="#{WIDTH}" height="#{HEIGHT}" fill="url(#g-#{id})"/>
-      <rect x="0" y="0" width="#{WIDTH}" height="4" fill="#{color}"/>
+      <rect width="#{w}" height="#{h}" fill="url(#g-#{id})"/>
+      <rect width="#{w}" height="#{h}" fill="url(#m-#{id})"/>
+      <circle cx="42" cy="44" r="26" fill="#{color}" fill-opacity="0.55" filter="url(#b-#{id})"/>
+      <rect x="40" y="0" width="#{w - 80}" height="1.2" fill="url(#h-#{id})"/>
     </g>
-    #{tile_svg(project, palette, id)}
-    <text x="72" y="37" font-family="#{FONT}" font-size="18" font-weight="700" fill="#{palette[:text]}">#{e.(project[:name])}</text>
-    <text x="72" y="55" font-family="#{FONT}" font-size="11" font-weight="600" letter-spacing="0.6" fill="#{label_color}">#{e.(kind.upcase)}</text>
+    <rect x="0.6" y="0.6" width="#{w - 1.2}" height="#{h - 1.2}" rx="17.4" fill="none" stroke="url(#e-#{id})" stroke-width="1.2"/>
+    #{tile_svg(project, palette, id, at: [20, 22], size: 44)}
+    <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}">#{e.(project[:name])}</text>
+    <text x="76" y="60" font-family="#{FONT}" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#{label_color}">#{e.(kind.upcase)}</text>
     #{arrow}
     #{pitch}
-    #{chips}</svg>
+    <rect x="20" y="137" width="#{w - 40}" height="1" fill="url(#d-#{id})"/>
+    #{chips}</g></svg>
   SVG
 end
 
