@@ -252,7 +252,7 @@ def card_svg(project, kind, palette)
     <g clip-path="url(#c-#{id})">
       #{url_bar}
     </g>
-    <rect x="0.75" y="0.75" width="#{w - 1.5}" height="#{h - 1.5}" rx="#{RADIUS - 0.75}" fill="none" stroke="#{border_color(project)}" stroke-width="1.5"/>
+    <rect x="0.75" y="0.75" width="#{w - 1.5}" height="#{h - 1.5}" rx="#{RADIUS - 0.75}" fill="none" stroke="#{border_color(project)}" stroke-opacity="0.5" stroke-width="1.5"/>
     <g transform="translate(0 #{BAR_H})">
     #{tile_svg(project, palette, id, at: [20, 22], size: 44)}
     <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}">#{e.(project[:name])}</text>
