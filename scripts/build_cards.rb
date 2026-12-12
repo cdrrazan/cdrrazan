@@ -17,6 +17,7 @@
 # README.md between the <!-- cards:<section> --> markers. Stdlib only.
 
 require "cgi"
+require "digest"
 require "fileutils"
 
 ROOT = File.expand_path("..", __dir__)
@@ -226,11 +227,15 @@ def card_svg(project, kind, palette)
 end
 
 # @param project [Hash]
+# @param versions [Hash{String => String}] content hash of each theme's card, keyed by theme
 # @return [String] README markup: light/dark <picture>, wrapped in a link when the project has a URL
-def card_html(project)
+def card_html(project, versions)
   file = "#{slug(project[:name])}.svg"
   alt = "#{project[:name]}: #{project[:pitch]}"
-  picture = %(<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/#{file}"><img src="assets/cards/light/#{file}" width="32%" alt="#{CGI.escapeHTML(alt)}"></picture>)
+  # Browsers cache these image URLs, so a changed card can keep showing the old one.
+  # The ?v= content hash gives every new version of a card a new URL.
+  src = ->(theme) { "assets/cards/#{theme}/#{file}?v=#{versions.fetch(theme)}" }
+  picture = %(<picture><source media="(prefers-color-scheme: dark)" srcset="#{src.('dark')}"><img src="#{src.('light')}" width="32%" alt="#{CGI.escapeHTML(alt)}"></picture>)
   project[:url] ? %(<a href="#{project[:url]}">#{picture}</a>) : picture
 end
 
@@ -240,13 +245,16 @@ readme_path = File.join(ROOT, "README.md")
 readme = File.read(readme_path)
 
 PROJECTS.each do |section, config|
-  config[:items].each do |project|
-    THEMES.each do |theme, palette|
-      File.write(File.join(ROOT, "assets/cards", theme, "#{slug(project[:name])}.svg"), card_svg(project, config[:kind], palette))
+  cards = config[:items].map do |project|
+    versions = THEMES.to_h do |theme, palette|
+      svg = card_svg(project, config[:kind], palette)
+      File.write(File.join(ROOT, "assets/cards", theme, "#{slug(project[:name])}.svg"), svg)
+      [theme, Digest::SHA256.hexdigest(svg)[0, 8]]
     end
+    card_html(project, versions)
   end
 
-  block = %(<p align="center">\n#{config[:items].map { |p| card_html(p) }.join("\n")}\n</p>)
+  block = %(<p align="center">\n#{cards.join("\n")}\n</p>)
   pattern = /<!-- cards:#{section} -->.*?<!-- \/cards:#{section} -->/m
   raise "README is missing the <!-- cards:#{section} --> markers" unless readme.match?(pattern)
 
