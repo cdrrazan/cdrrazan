@@ -79,9 +79,12 @@ PAD_TOP = 4
 PAD_BOTTOM = 10
 WIDTH = CARD_W + (PAD_X * 2)
 HEIGHT = CARD_H + PAD_TOP + PAD_BOTTOM
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-PITCH_CHARS = 39 # SVG has no text wrapping; ~39 chars of 14px text fit the card width
+# Cards are served as images, which can't load web fonts, so this only names fonts the viewer
+# already has: Monaco ships with macOS; elsewhere the closest installed monospace takes over.
+FONT = "Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace"
+MONO = FONT
+PITCH_SIZE = 12.5
+PITCH_CHARS = 37 # SVG has no text wrapping; monospace at 12.5px is 7.5px a character, ~37 fit the card width
 
 # Reads the single <path> from a Simple Icons file (24×24 viewBox).
 #
@@ -215,7 +218,7 @@ def card_svg(project, kind, palette)
   end.join
 
   pitch = wrap(project[:pitch], PITCH_CHARS).each_with_index.map do |line, i|
-    %(<text x="20" y="#{100 + (i * 19)}" font-family="#{FONT}" font-size="14" fill="#{palette[:text]}" fill-opacity="0.88">#{e.(line)}</text>)
+    %(<text x="20" y="#{100 + (i * 19)}" font-family="#{FONT}" font-size="#{PITCH_SIZE}" fill="#{palette[:text]}" fill-opacity="0.88">#{e.(line)}</text>)
   end.join("\n")
 
   # Linked cards get a round arrow button so it's obvious they're clickable; app repos are private.

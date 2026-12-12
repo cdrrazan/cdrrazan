@@ -42,7 +42,7 @@
 <rect x="58" y="7" width="246" height="16" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-opacity="0.8"/>
 <rect x="68" y="14.5" width="7" height="5.5" rx="1.2" fill="#59636E"/>
 <path d="M69.5 14.5 V12.8 a2 2 0 0 1 4 0 V14.5" fill="none" stroke="#59636E" stroke-width="1.2"/>
-<text x="81" y="18.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#59636E">private</text>
+<text x="81" y="18.6" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10" fill="#59636E">private</text>
 
   <rect x="40" y="0" width="240" height="1.2" fill="url(#h-linkart)"/>
 </g>
@@ -52,12 +52,12 @@
   <rect width="24" height="24" rx="6.5" fill="#141310"/>
   <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" fill="#FFD84D" transform="translate(12 12) scale(0.62) translate(-12 -12)"/>
 </svg>
-<text x="76" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#1F2328">Linkart</text>
-<text x="76" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#59636E">APP</text>
+<text x="76" y="42" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#1F2328">Linkart</text>
+<text x="76" y="60" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#59636E">APP</text>
 
-<text x="20" y="100" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1F2328" fill-opacity="0.88">Unlimited link-in-bio pages on your own</text>
-<text x="20" y="119" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#1F2328" fill-opacity="0.88">domain.</text>
+<text x="20" y="100" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#1F2328" fill-opacity="0.88">Unlimited link-in-bio pages on your</text>
+<text x="20" y="119" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#1F2328" fill-opacity="0.88">own domain.</text>
 <rect x="20" y="137" width="280" height="1" fill="url(#d-linkart)"/>
 <rect x="20" y="150" width="53" height="22" rx="11" fill="#E6B422" fill-opacity="0.08" stroke="#E6B422" stroke-opacity="0.35"/>
-<text x="46.5" y="165" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#1F2328" fill-opacity="0.8">Rails</text>
+<text x="46.5" y="165" text-anchor="middle" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#1F2328" fill-opacity="0.8">Rails</text>
 </g></g></svg>

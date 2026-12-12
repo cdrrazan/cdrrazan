@@ -22,18 +22,18 @@ I am committed to leveraging my skills and knowledge to drive innovation and exc
 
 <!-- cards:apps -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/trackaru.svg?v=0b390338"><img src="assets/cards/light/trackaru.svg?v=61892644" width="32%" alt="Trackaru: Every subscription in one place — never miss a payment."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/trovaru.svg?v=01528c46"><img src="assets/cards/light/trovaru.svg?v=e65f71a1" width="32%" alt="Trovaru: Domain &amp; SSL ops across every registrar, one dashboard."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/columnbird.svg?v=c01e1695"><img src="assets/cards/light/columnbird.svg?v=00e15761" width="32%" alt="ColumnBird: Keyboard-first social media dashboard, every stream side by side."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkaru.svg?v=1b204cb3"><img src="assets/cards/light/linkaru.svg?v=9c723052" width="32%" alt="Linkaru: Short links, analytics, and QR codes."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkart.svg?v=0767d1f2"><img src="assets/cards/light/linkart.svg?v=ff4166b2" width="32%" alt="Linkart: Unlimited link-in-bio pages on your own domain."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/keeparu.svg?v=6767f722"><img src="assets/cards/light/keeparu.svg?v=cb04f54b" width="32%" alt="Keeparu: A private writing vault — publish an entry when you choose."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/devis-im.svg?v=53c7f5f6"><img src="assets/cards/light/devis-im.svg?v=cf39f5b6" width="32%" alt="devis.im: Claim a free name.devis.im subdomain and email alias."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/roost.svg?v=49d6d995"><img src="assets/cards/light/roost.svg?v=c79827de" width="32%" alt="Roost: Local apps live on your own domain, from one config file."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/kamandar.svg?v=768fcd42"><img src="assets/cards/light/kamandar.svg?v=0e9e9bf3" width="32%" alt="Kamandar: Personal GitHub command center."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/everest.svg?v=e452eeb5"><img src="assets/cards/light/everest.svg?v=c68e092c" width="32%" alt="Everest: Personal Jarvis-style voice assistant OS."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/pasten.svg?v=cebc54dc"><img src="assets/cards/light/pasten.svg?v=9ca46167" width="32%" alt="PasteN: End-to-end encrypted pastebin. One view, then gone."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/kromab.svg?v=103a6688"><img src="assets/cards/light/kromab.svg?v=46219545" width="32%" alt="Kromab: Self-hosted bookmarks, entirely on Cloudflare Pages."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/trackaru.svg?v=9c3cf91d"><img src="assets/cards/light/trackaru.svg?v=d3978012" width="32%" alt="Trackaru: Every subscription in one place — never miss a payment."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/trovaru.svg?v=89071e9b"><img src="assets/cards/light/trovaru.svg?v=05d68447" width="32%" alt="Trovaru: Domain &amp; SSL ops across every registrar, one dashboard."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/columnbird.svg?v=b3ebb60e"><img src="assets/cards/light/columnbird.svg?v=9d5a1daa" width="32%" alt="ColumnBird: Keyboard-first social media dashboard, every stream side by side."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkaru.svg?v=d76de0ce"><img src="assets/cards/light/linkaru.svg?v=4e122103" width="32%" alt="Linkaru: Short links, analytics, and QR codes."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkart.svg?v=161e6741"><img src="assets/cards/light/linkart.svg?v=0313ef90" width="32%" alt="Linkart: Unlimited link-in-bio pages on your own domain."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/keeparu.svg?v=ebcaa374"><img src="assets/cards/light/keeparu.svg?v=3c772844" width="32%" alt="Keeparu: A private writing vault — publish an entry when you choose."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/devis-im.svg?v=91deb5c3"><img src="assets/cards/light/devis-im.svg?v=ca8eccb0" width="32%" alt="devis.im: Claim a free name.devis.im subdomain and email alias."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/roost.svg?v=aea92178"><img src="assets/cards/light/roost.svg?v=531cc1b6" width="32%" alt="Roost: Local apps live on your own domain, from one config file."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/kamandar.svg?v=e0363559"><img src="assets/cards/light/kamandar.svg?v=7b78a715" width="32%" alt="Kamandar: Personal GitHub command center."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/everest.svg?v=3e26cdf7"><img src="assets/cards/light/everest.svg?v=a3502cca" width="32%" alt="Everest: Personal Jarvis-style voice assistant OS."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/pasten.svg?v=a616f110"><img src="assets/cards/light/pasten.svg?v=62e6c972" width="32%" alt="PasteN: End-to-end encrypted pastebin. One view, then gone."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/kromab.svg?v=bacb8f06"><img src="assets/cards/light/kromab.svg?v=9974d0a0" width="32%" alt="Kromab: Self-hosted bookmarks, entirely on Cloudflare Pages."></picture>
 </p>
 <!-- /cards:apps -->
 
@@ -48,9 +48,9 @@ I am committed to leveraging my skills and knowledge to drive innovation and exc
 
 <!-- cards:tools -->
 <p align="center">
-<a href="https://github.com/cdrrazan/Keel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/keel.svg?v=795c3dd6"><img src="assets/cards/light/keel.svg?v=3b0410b9" width="32%" alt="Keel: Keep a codebase trustworthy after thousands of AI-agent edits."></picture></a>
-<a href="https://boardly-gh.pages.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/boardly.svg?v=c517e8bf"><img src="assets/cards/light/boardly.svg?v=8df8051d" width="32%" alt="Boardly: Config-driven GitHub Action for GitHub Projects."></picture></a>
-<a href="https://github.com/cdrrazan/Boardly-ruby"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/boardly-ruby.svg?v=04b40b7a"><img src="assets/cards/light/boardly-ruby.svg?v=5b69ac26" width="32%" alt="Boardly (Ruby): The Ruby edition of the Boardly action."></picture></a>
+<a href="https://github.com/cdrrazan/Keel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/keel.svg?v=c8b45a2c"><img src="assets/cards/light/keel.svg?v=eea9d5f6" width="32%" alt="Keel: Keep a codebase trustworthy after thousands of AI-agent edits."></picture></a>
+<a href="https://boardly-gh.pages.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/boardly.svg?v=532a00c4"><img src="assets/cards/light/boardly.svg?v=abe14ce5" width="32%" alt="Boardly: Config-driven GitHub Action for GitHub Projects."></picture></a>
+<a href="https://github.com/cdrrazan/Boardly-ruby"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/boardly-ruby.svg?v=b8fd4287"><img src="assets/cards/light/boardly-ruby.svg?v=63f22d29" width="32%" alt="Boardly (Ruby): The Ruby edition of the Boardly action."></picture></a>
 </p>
 <!-- /cards:tools -->
 
@@ -63,11 +63,11 @@ I am committed to leveraging my skills and knowledge to drive innovation and exc
 
 <!-- cards:themes -->
 <p align="center">
-<a href="https://showaru.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/showaru.svg?v=02538aff"><img src="assets/cards/light/showaru.svg?v=2f5d07d0" width="32%" alt="showARU: A fast and minimal link hub theme."></picture></a>
-<a href="https://prasad.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/prasad.svg?v=745de521"><img src="assets/cards/light/prasad.svg?v=b1304770" width="32%" alt="Prasad: Portfolio and blog theme for developers."></picture></a>
-<a href="https://fleet.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/fleet.svg?v=d17da825"><img src="assets/cards/light/fleet.svg?v=f5b6d261" width="32%" alt="Fleet: Zero-build admin dashboard for self-hosted app fleets."></picture></a>
-<a href="https://bookaru.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/bookaru.svg?v=be462979"><img src="assets/cards/light/bookaru.svg?v=50749af4" width="32%" alt="Bookaru: Jekyll theme for selling your ebook."></picture></a>
-<a href="https://linkstack.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkstack.svg?v=6b11fbe7"><img src="assets/cards/light/linkstack.svg?v=a763483b" width="32%" alt="Linkstack: Jekyll link-in-bio theme."></picture></a>
+<a href="https://showaru.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/showaru.svg?v=a99bc4ba"><img src="assets/cards/light/showaru.svg?v=d48fdf39" width="32%" alt="showARU: A fast and minimal link hub theme."></picture></a>
+<a href="https://prasad.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/prasad.svg?v=dc8721b3"><img src="assets/cards/light/prasad.svg?v=b79c6797" width="32%" alt="Prasad: Portfolio and blog theme for developers."></picture></a>
+<a href="https://fleet.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/fleet.svg?v=d4f69c17"><img src="assets/cards/light/fleet.svg?v=de8c075f" width="32%" alt="Fleet: Zero-build admin dashboard for self-hosted app fleets."></picture></a>
+<a href="https://bookaru.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/bookaru.svg?v=74a4fd9d"><img src="assets/cards/light/bookaru.svg?v=de9003f7" width="32%" alt="Bookaru: Jekyll theme for selling your ebook."></picture></a>
+<a href="https://linkstack.theme.rsynk.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkstack.svg?v=6b6362fd"><img src="assets/cards/light/linkstack.svg?v=beaf6f26" width="32%" alt="Linkstack: Jekyll link-in-bio theme."></picture></a>
 </p>
 <!-- /cards:themes -->
 
