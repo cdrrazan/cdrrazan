@@ -79,12 +79,10 @@ PAD_TOP = 4
 PAD_BOTTOM = 10
 WIDTH = CARD_W + (PAD_X * 2)
 HEIGHT = CARD_H + PAD_TOP + PAD_BOTTOM
-# Cards are served as images, which can't load web fonts, so this only names fonts the viewer
-# already has: Monaco ships with macOS; elsewhere the closest installed monospace takes over.
-FONT = "Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace"
-MONO = FONT
-PITCH_SIZE = 12.5
-PITCH_CHARS = 37 # SVG has no text wrapping; monospace at 12.5px is 7.5px a character, ~37 fit the card width
+FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+PITCH_SIZE = 14
+PITCH_CHARS = 39 # SVG has no text wrapping; ~39 chars of 14px text fit the card width
 
 # Reads the single <path> from a Simple Icons file (24×24 viewBox).
 #
@@ -202,8 +200,6 @@ def card_svg(project, kind, palette)
   # Brand colours that are too dark for the card (e.g. Kamandar's near-black on dark) fall back to
   # muted text; 4.5:1 because the label is small.
   label_color = contrast(color, palette[:bg]) >= 4.5 ? color : palette[:muted]
-  # Monaco has no bold face, so browsers draw font-weight 700 as regular; a hairline stroke in the
-  # text colour thickens the project name instead.
   shadow_color, shadow_opacity = palette[:shadow]
   w = CARD_W
   h = CARD_H
@@ -292,7 +288,7 @@ def card_svg(project, kind, palette)
     <rect x="0.6" y="0.6" width="#{w - 1.2}" height="#{h - 1.2}" rx="17.4" fill="none" stroke="url(#e-#{id})" stroke-width="1.2"/>
     <g transform="translate(0 #{BAR_H})">
     #{tile_svg(project, palette, id, at: [20, 22], size: 44)}
-    <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}" stroke="#{palette[:text]}" stroke-width="0.7" stroke-linejoin="round">#{e.(project[:name])}</text>
+    <text x="76" y="42" font-family="#{FONT}" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#{palette[:text]}">#{e.(project[:name])}</text>
     <text x="76" y="60" font-family="#{FONT}" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#{label_color}">#{e.(kind.upcase)}</text>
     #{arrow}
     #{pitch}
