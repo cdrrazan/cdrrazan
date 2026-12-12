@@ -42,7 +42,7 @@
 <rect x="58" y="7" width="246" height="16" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-opacity="0.8"/>
 <rect x="68" y="14.5" width="7" height="5.5" rx="1.2" fill="#59636E"/>
 <path d="M69.5 14.5 V12.8 a2 2 0 0 1 4 0 V14.5" fill="none" stroke="#59636E" stroke-width="1.2"/>
-<text x="81" y="18.6" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10" fill="#59636E">private</text>
+<text x="81" y="18.6" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10" fill="#59636E">pasten.rsynk.app</text>
 
   <rect x="40" y="0" width="240" height="1.2" fill="url(#h-pasten)"/>
 </g>
@@ -81,6 +81,8 @@
 </svg>
 <text x="76" y="42" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#1F2328" stroke="#1F2328" stroke-width="0.7" stroke-linejoin="round">PasteN</text>
 <text x="76" y="60" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#4560FF">APP</text>
+<circle cx="288" cy="34" r="13" fill="#4560FF" fill-opacity="0.08" stroke="#4560FF" stroke-opacity="0.35"/>
+<path d="M283.5 38.5 L292.5 29.5 M286 29.5 H292.5 V36" stroke="#4560FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
 <text x="20" y="100" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#1F2328" fill-opacity="0.88">End-to-end encrypted pastebin. One</text>
 <text x="20" y="119" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#1F2328" fill-opacity="0.88">view, then gone.</text>

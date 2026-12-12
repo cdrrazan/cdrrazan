@@ -22,24 +22,24 @@ I am committed to leveraging my skills and knowledge to drive innovation and exc
 
 <!-- cards:apps -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/trackaru.svg?v=e21283fc"><img src="assets/cards/light/trackaru.svg?v=a789dc2e" width="32%" alt="Trackaru: Every subscription in one place — never miss a payment."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/trovaru.svg?v=918609d4"><img src="assets/cards/light/trovaru.svg?v=4daaf2a1" width="32%" alt="Trovaru: Domain &amp; SSL ops across every registrar, one dashboard."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/columnbird.svg?v=f38b1ba7"><img src="assets/cards/light/columnbird.svg?v=30fe374d" width="32%" alt="ColumnBird: Keyboard-first social media dashboard, every stream side by side."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkaru.svg?v=568412a8"><img src="assets/cards/light/linkaru.svg?v=3958957b" width="32%" alt="Linkaru: Short links, analytics, and QR codes."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkart.svg?v=48379a1b"><img src="assets/cards/light/linkart.svg?v=4f71bea8" width="32%" alt="Linkart: Unlimited link-in-bio pages on your own domain."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/keeparu.svg?v=99034362"><img src="assets/cards/light/keeparu.svg?v=070f0d00" width="32%" alt="Keeparu: A private writing vault — publish an entry when you choose."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/devis-im.svg?v=6aad1df7"><img src="assets/cards/light/devis-im.svg?v=8669f9f8" width="32%" alt="devis.im: Claim a free name.devis.im subdomain and email alias."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/roost.svg?v=7f577b61"><img src="assets/cards/light/roost.svg?v=6c19fe3b" width="32%" alt="Roost: Local apps live on your own domain, from one config file."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/kamandar.svg?v=194ab535"><img src="assets/cards/light/kamandar.svg?v=ba16d050" width="32%" alt="Kamandar: Personal GitHub command center."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/everest.svg?v=632432a5"><img src="assets/cards/light/everest.svg?v=c9cac11a" width="32%" alt="Everest: Personal Jarvis-style voice assistant OS."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/pasten.svg?v=c6ccfd5f"><img src="assets/cards/light/pasten.svg?v=25c16de1" width="32%" alt="PasteN: End-to-end encrypted pastebin. One view, then gone."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/kromab.svg?v=2ec4200e"><img src="assets/cards/light/kromab.svg?v=2555658d" width="32%" alt="Kromab: Self-hosted bookmarks, entirely on Cloudflare Pages."></picture>
+<a href="https://trackaru.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/trackaru.svg?v=374e4352"><img src="assets/cards/light/trackaru.svg?v=1a8b6e02" width="32%" alt="Trackaru: Every subscription in one place — never miss a payment."></picture></a>
+<a href="https://trovaru.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/trovaru.svg?v=0de50dbd"><img src="assets/cards/light/trovaru.svg?v=f75c7000" width="32%" alt="Trovaru: Domain &amp; SSL ops across every registrar, one dashboard."></picture></a>
+<a href="https://columnbird.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/columnbird.svg?v=a869bbfa"><img src="assets/cards/light/columnbird.svg?v=9416d4b2" width="32%" alt="ColumnBird: Keyboard-first social media dashboard, every stream side by side."></picture></a>
+<a href="https://linkaru.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkaru.svg?v=ad2d8e6a"><img src="assets/cards/light/linkaru.svg?v=90c50e3d" width="32%" alt="Linkaru: Short links, analytics, and QR codes."></picture></a>
+<a href="https://linkart.rsynk.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/linkart.svg?v=a6211c88"><img src="assets/cards/light/linkart.svg?v=bd149e28" width="32%" alt="Linkart: Unlimited link-in-bio pages on your own domain."></picture></a>
+<a href="https://keeparu.rsynk.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/keeparu.svg?v=85bf87b9"><img src="assets/cards/light/keeparu.svg?v=c20b315f" width="32%" alt="Keeparu: A private writing vault — publish an entry when you choose."></picture></a>
+<a href="https://devis.im"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/devis-im.svg?v=19d600bc"><img src="assets/cards/light/devis-im.svg?v=60ed91c2" width="32%" alt="devis.im: Claim a free name.devis.im subdomain and email alias."></picture></a>
+<a href="https://roost.rsynk.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/roost.svg?v=08bd600f"><img src="assets/cards/light/roost.svg?v=3fa2aaca" width="32%" alt="Roost: Local apps live on your own domain, from one config file."></picture></a>
+<a href="https://kamandar.rsynk.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/kamandar.svg?v=2e59bf5b"><img src="assets/cards/light/kamandar.svg?v=d5e3a97b" width="32%" alt="Kamandar: Personal GitHub command center."></picture></a>
+<a href="https://everest.rsynk.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/everest.svg?v=1c8e8182"><img src="assets/cards/light/everest.svg?v=993ad9f4" width="32%" alt="Everest: Personal Jarvis-style voice assistant OS."></picture></a>
+<a href="https://pasten.rsynk.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/pasten.svg?v=d46ac993"><img src="assets/cards/light/pasten.svg?v=f92ae1a7" width="32%" alt="PasteN: End-to-end encrypted pastebin. One view, then gone."></picture></a>
+<a href="https://kromab.rsynk.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/dark/kromab.svg?v=0f801b19"><img src="assets/cards/light/kromab.svg?v=6f553bf7" width="32%" alt="Kromab: Self-hosted bookmarks, entirely on Cloudflare Pages."></picture></a>
 </p>
 <!-- /cards:apps -->
 
 <p align="center"><a href="https://rajan.dev/#web-apps"><b>View all →</b></a></p>
 
-<p align="center"><sub>🔒 Mostly private repos — live links are temporarily unavailable.</sub></p>
+<p align="center"><sub>🔒 Mostly private repos — click a card to open the live app.</sub></p>
 
 <br/>
 

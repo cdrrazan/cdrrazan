@@ -42,7 +42,7 @@
 <rect x="58" y="7" width="246" height="16" rx="8" fill="#FFFFFF" stroke="#D0D7DE" stroke-opacity="0.8"/>
 <rect x="68" y="14.5" width="7" height="5.5" rx="1.2" fill="#59636E"/>
 <path d="M69.5 14.5 V12.8 a2 2 0 0 1 4 0 V14.5" fill="none" stroke="#59636E" stroke-width="1.2"/>
-<text x="81" y="18.6" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10" fill="#59636E">private</text>
+<text x="81" y="18.6" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10" fill="#59636E">roost.rsynk.app</text>
 
   <rect x="40" y="0" width="240" height="1.2" fill="url(#h-roost)"/>
 </g>
@@ -51,6 +51,8 @@
 <svg x="20" y="22" width="44" height="44" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="url(#roost-rg)"/><path d="M10.5 19.2 L20 11 L29.5 19.2" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.4 18.4 V28.6 H26.6 V18.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.4 28.6 V24 a2.6 2.6 0 0 1 5.2 0 V28.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="roost-rg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b83f7"/><stop offset=".55" stop-color="#5b54e6"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs></svg>
 <text x="76" y="42" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="18" font-weight="700" letter-spacing="-0.2" fill="#1F2328" stroke="#1F2328" stroke-width="0.7" stroke-linejoin="round">Roost</text>
 <text x="76" y="60" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#5B54E6">APP</text>
+<circle cx="288" cy="34" r="13" fill="#5B54E6" fill-opacity="0.08" stroke="#5B54E6" stroke-opacity="0.35"/>
+<path d="M283.5 38.5 L292.5 29.5 M286 29.5 H292.5 V36" stroke="#5B54E6" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
 <text x="20" y="100" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#1F2328" fill-opacity="0.88">Local apps live on your own domain,</text>
 <text x="20" y="119" font-family="Monaco, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="12.5" fill="#1F2328" fill-opacity="0.88">from one config file.</text>

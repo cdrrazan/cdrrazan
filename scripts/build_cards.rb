@@ -27,18 +27,18 @@ PROJECTS = {
   "apps" => {
     kind: "App",
     items: [
-      { name: "Trackaru", logo: "trackaru.png", icon: "react",   color: "#8856F7", stack: %w[React Supabase], pitch: "Every subscription in one place — never miss a payment." },
-      { name: "Trovaru", logo: "trovaru.png", icon: "rubyonrails",    color: "#0F6E56", stack: %w[Rails],          pitch: "Domain & SSL ops across every registrar, one dashboard." },
-      { name: "ColumnBird", icon: "rubyonrails", color: "#1D9BF0", stack: %w[Rails],          pitch: "Keyboard-first social media dashboard, every stream side by side." },
-      { name: "Linkaru", logo: "linkaru.png", icon: "typescript",    color: "#C85C3B", stack: %w[TypeScript],     pitch: "Short links, analytics, and QR codes." },
-      { name: "Linkart", logo: "linkart.svg", icon: "rubyonrails",    color: "#E6B422", stack: %w[Rails],          pitch: "Unlimited link-in-bio pages on your own domain." },
-      { name: "Keeparu", logo: "keeparu.svg", icon: "rubyonrails",    color: "#4F46E5", stack: %w[Rails],          pitch: "A private writing vault — publish an entry when you choose." },
-      { name: "devis.im", icon: "ruby",   color: "#0EA5E9", stack: %w[Ruby],           pitch: "Claim a free name.devis.im subdomain and email alias." },
-      { name: "Roost", logo: "fleet.svg", icon: "go",      color: "#5B54E6", stack: %w[Go],             pitch: "Local apps live on your own domain, from one config file." },
-      { name: "Kamandar", logo: "kamandar.png", backed: true, icon: "ruby",   color: "#A0603F", stack: %w[Ruby],           pitch: "Personal GitHub command center." },
-      { name: "Everest", logo: "everest.svg", icon: "typescript",    color: "#4EA1FF", stack: %w[TypeScript],     pitch: "Personal Jarvis-style voice assistant OS." },
-      { name: "PasteN", logo: "pasten.svg", icon: "rubyonrails",     color: "#4560FF", stack: %w[Rails],          pitch: "End-to-end encrypted pastebin. One view, then gone." },
-      { name: "Kromab", logo: "kromab.svg", icon: "cloudflare",     color: "#4F46E5", stack: ["Cloudflare Pages"], pitch: "Self-hosted bookmarks, entirely on Cloudflare Pages." }
+      { name: "Trackaru", logo: "trackaru.png", icon: "react",   color: "#8856F7", stack: %w[React Supabase], url: "https://trackaru.com", pitch: "Every subscription in one place — never miss a payment." },
+      { name: "Trovaru", logo: "trovaru.png", icon: "rubyonrails",    color: "#0F6E56", stack: %w[Rails],          url: "https://trovaru.com", pitch: "Domain & SSL ops across every registrar, one dashboard." },
+      { name: "ColumnBird", icon: "rubyonrails", color: "#1D9BF0", stack: %w[Rails],          url: "https://columnbird.com", pitch: "Keyboard-first social media dashboard, every stream side by side." },
+      { name: "Linkaru", logo: "linkaru.png", icon: "typescript",    color: "#C85C3B", stack: %w[TypeScript],     url: "https://linkaru.com", pitch: "Short links, analytics, and QR codes." },
+      { name: "Linkart", logo: "linkart.svg", icon: "rubyonrails",    color: "#E6B422", stack: %w[Rails],          url: "https://linkart.rsynk.app", pitch: "Unlimited link-in-bio pages on your own domain." },
+      { name: "Keeparu", logo: "keeparu.svg", icon: "rubyonrails",    color: "#4F46E5", stack: %w[Rails],          url: "https://keeparu.rsynk.app", pitch: "A private writing vault — publish an entry when you choose." },
+      { name: "devis.im", icon: "ruby",   color: "#0EA5E9", stack: %w[Ruby],           url: "https://devis.im", pitch: "Claim a free name.devis.im subdomain and email alias." },
+      { name: "Roost", logo: "fleet.svg", icon: "go",      color: "#5B54E6", stack: %w[Go],             url: "https://roost.rsynk.app", pitch: "Local apps live on your own domain, from one config file." },
+      { name: "Kamandar", logo: "kamandar.png", backed: true, icon: "ruby",   color: "#A0603F", stack: %w[Ruby],           url: "https://kamandar.rsynk.app", pitch: "Personal GitHub command center." },
+      { name: "Everest", logo: "everest.svg", icon: "typescript",    color: "#4EA1FF", stack: %w[TypeScript],     url: "https://everest.rsynk.app", pitch: "Personal Jarvis-style voice assistant OS." },
+      { name: "PasteN", logo: "pasten.svg", icon: "rubyonrails",     color: "#4560FF", stack: %w[Rails],          url: "https://pasten.rsynk.app", pitch: "End-to-end encrypted pastebin. One view, then gone." },
+      { name: "Kromab", logo: "kromab.svg", icon: "cloudflare",     color: "#4F46E5", stack: ["Cloudflare Pages"], url: "https://kromab.rsynk.app", pitch: "Self-hosted bookmarks, entirely on Cloudflare Pages." }
     ]
   },
   "tools" => {
@@ -223,7 +223,7 @@ def card_svg(project, kind, palette)
     %(<text x="20" y="#{100 + (i * 19)}" font-family="#{FONT}" font-size="#{PITCH_SIZE}" fill="#{palette[:text]}" fill-opacity="0.88">#{e.(line)}</text>)
   end.join("\n")
 
-  # Linked cards get a round arrow button so it's obvious they're clickable; app repos are private.
+  # Linked cards get a round arrow button so it's obvious they're clickable.
   arrow = if project[:url]
     <<~ARROW
       <circle cx="288" cy="34" r="13" fill="#{color}" fill-opacity="#{palette[:chip_tint]}" stroke="#{color}" stroke-opacity="0.35"/>
@@ -231,7 +231,7 @@ def card_svg(project, kind, palette)
     ARROW
   end
 
-  # URL bar: linked projects show their address; app repos are private, so they show a lock instead of a made-up domain.
+  # URL bar: shows the project's address, or "private" for a project with no public URL.
   address = project[:url] ? project[:url].sub(%r{\Ahttps?://}, "").chomp("/") : "private"
   pill_x = 58
   pill_w = w - pill_x - 16
