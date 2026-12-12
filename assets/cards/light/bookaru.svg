@@ -5,7 +5,6 @@
   <filter id="s-bookaru" x="-10%" y="-10%" width="120%" height="130%">
     <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#1F2328" flood-opacity="0.1"/>
   </filter>
-  <filter id="b-bookaru" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
   <radialGradient id="g-bookaru" cx="0.92" cy="0" r="0.85">
     <stop offset="0" stop-color="#9333EA" stop-opacity="0.16"/>
     <stop offset="1" stop-color="#9333EA" stop-opacity="0"/>
@@ -35,7 +34,6 @@
 <g clip-path="url(#c-bookaru)">
   <rect width="320" height="182" fill="url(#g-bookaru)"/>
   <rect width="320" height="182" fill="url(#m-bookaru)"/>
-  <circle cx="42" cy="44" r="26" fill="#9333EA" fill-opacity="0.55" filter="url(#b-bookaru)"/>
   <rect x="40" y="0" width="240" height="1.2" fill="url(#h-bookaru)"/>
 </g>
 <rect x="0.6" y="0.6" width="318.8" height="180.8" rx="17.4" fill="none" stroke="url(#e-bookaru)" stroke-width="1.2"/>

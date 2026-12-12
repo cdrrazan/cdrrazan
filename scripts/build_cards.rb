@@ -233,7 +233,6 @@ def card_svg(project, kind, palette)
       <filter id="s-#{id}" x="-10%" y="-10%" width="120%" height="130%">
         <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#{shadow_color}" flood-opacity="#{shadow_opacity}"/>
       </filter>
-      <filter id="b-#{id}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
       <radialGradient id="g-#{id}" cx="0.92" cy="0" r="0.85">
         <stop offset="0" stop-color="#{color}" stop-opacity="#{palette[:glow]}"/>
         <stop offset="1" stop-color="#{color}" stop-opacity="0"/>
@@ -263,7 +262,6 @@ def card_svg(project, kind, palette)
     <g clip-path="url(#c-#{id})">
       <rect width="#{w}" height="#{h}" fill="url(#g-#{id})"/>
       <rect width="#{w}" height="#{h}" fill="url(#m-#{id})"/>
-      <circle cx="42" cy="44" r="26" fill="#{color}" fill-opacity="0.55" filter="url(#b-#{id})"/>
       <rect x="40" y="0" width="#{w - 80}" height="1.2" fill="url(#h-#{id})"/>
     </g>
     <rect x="0.6" y="0.6" width="#{w - 1.2}" height="#{h - 1.2}" rx="17.4" fill="none" stroke="url(#e-#{id})" stroke-width="1.2"/>
