@@ -22,7 +22,7 @@ No tests, no dependencies, no CI. "Deploying" = merging to `main`; GitHub render
   - It rewrites every SVG and the README blocks between `<!-- cards:apps|tools|themes -->` markers. Never edit those blocks by hand, and keep the markers.
   - A pitch must fit two lines (about 39 characters each). The script raises an error if it doesn't.
   - Commit the regenerated SVGs together with the script change.
-  - Each card URL in the README carries a `?v=` hash of that card's content. A changed card therefore gets a new URL, and browsers can't keep showing a cached old copy. Always regenerate through the script; never edit the SVGs or URLs by hand.
+  - Card file names end in a hash of their content (`trackaru-1a2b3c4d.svg`), so a changed card is a new file and neither GitHub's image cache nor the browser's can serve the old one. The script deletes superseded card files itself. Always regenerate through the script; never edit or rename the SVGs by hand.
 - **Rendering:** verify by rendering as GitHub-flavored Markdown (`gh api /markdown`). GitHub's profile renderer allows a limited HTML subset. In use: `<h1>`, `<h2>`, `<h4>`, `<p>`, `<a>`, `<img>`, `<picture>`/`<source>` (light/dark cards), `<sub>`, `<br/>`, and `align`/`width` attributes. No CSS, no `<script>`, no `style` attributes.
 - **Images:** project cards live in the repo. Everything else is hosted externally (imgur, shields.io). Check any new external image URL resolves before committing; a dead link is a broken profile page.
 - Every `<img>` gets a descriptive `alt` attribute.

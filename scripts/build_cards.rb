@@ -265,20 +265,18 @@ def card_svg(project, kind, palette)
 end
 
 # @param project [Hash]
-# @param versions [Hash{String => String}] content hash of each theme's card, keyed by theme
+# @param files [Hash{String => String}] each theme's card file name, keyed by theme
 # @return [String] README markup: light/dark <picture>, wrapped in a link when the project has a URL
-def card_html(project, versions)
-  file = "#{slug(project[:name])}.svg"
+def card_html(project, files)
   alt = "#{project[:name]}: #{project[:pitch]}"
-  # Browsers cache these image URLs, so a changed card can keep showing the old one.
-  # The ?v= content hash gives every new version of a card a new URL.
-  src = ->(theme) { "assets/cards/#{theme}/#{file}?v=#{versions.fetch(theme)}" }
+  src = ->(theme) { "assets/cards/#{theme}/#{files.fetch(theme)}" }
   picture = %(<picture><source media="(prefers-color-scheme: dark)" srcset="#{src.('dark')}"><img src="#{src.('light')}" width="32%" alt="#{CGI.escapeHTML(alt)}"></picture>)
   project[:url] ? %(<a href="#{project[:url]}">#{picture}</a>) : picture
 end
 
 THEMES.each_key { |t| FileUtils.mkdir_p(File.join(ROOT, "assets/cards", t)) }
 
+built = []
 readme_path = File.join(ROOT, "README.md")
 readme = File.read(readme_path)
 
@@ -291,12 +289,16 @@ PROJECTS.each do |section, config|
   end
 
   cards = config[:items].map do |project|
-    versions = THEMES.to_h do |theme, palette|
+    files = THEMES.to_h do |theme, palette|
       svg = card_svg(project, config[:kind], palette)
-      File.write(File.join(ROOT, "assets/cards", theme, "#{slug(project[:name])}.svg"), svg)
-      [theme, Digest::SHA256.hexdigest(svg)[0, 8]]
+      # GitHub and browsers both cache card images for minutes by URL, and GitHub ignores query
+      # strings, so the content hash goes in the file name: a changed card is a new file.
+      file = "#{slug(project[:name])}-#{Digest::SHA256.hexdigest(svg)[0, 8]}.svg"
+      File.write(File.join(ROOT, "assets/cards", theme, file), svg)
+      built << File.join(theme, file)
+      [theme, file]
     end
-    card_html(project, versions)
+    card_html(project, files)
   end
 
   block = %(<p align="center">\n#{cards.join("\n")}\n</p>)
@@ -307,4 +309,9 @@ PROJECTS.each do |section, config|
 end
 
 File.write(readme_path, readme)
+
+# Remove card files from earlier builds; only the ones the README now points at stay.
+Dir.glob(File.join(ROOT, "assets/cards", "*", "*.svg")).each do |path|
+  File.delete(path) unless built.include?(path.delete_prefix(File.join(ROOT, "assets/cards", "")))
+end
 puts "Built #{PROJECTS.values.sum { |c| c[:items].size }} cards × #{THEMES.size} themes"
