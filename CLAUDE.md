@@ -6,12 +6,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 GitHub **profile README** repo — `cdrrazan/cdrrazan`. Because the repo name matches the username, `README.md` renders on <https://github.com/cdrrazan> as the profile landing page.
 
-`README.md` is the only content file (plus this `CLAUDE.md`). No build, no tests, no dependencies, no CI. "Deploying" = merging to `main`; GitHub renders it immediately.
+Layout:
+
+- `README.md`: the profile page.
+- `assets/cards/{light,dark}/*.svg`: one project card per project, a light and a dark version. These are generated, so don't hand-edit them.
+- `scripts/build_cards.rb`: builds the cards from its `PROJECTS` list. It needs Ruby and nothing beyond the standard library.
+
+No tests, no dependencies, no CI. "Deploying" = merging to `main`; GitHub renders it immediately.
 
 ## Working on it
 
-- Changes are content edits to `README.md`. Verify by rendering as GitHub-flavored Markdown — GitHub's profile renderer allows a limited HTML subset (`<h1>`, `<h2>`, `<h4>`, `<p>`, `<a>`, `<img>`, `<table>`/`<tr>`/`<td>`, `<sub>`, `<br/>`, and `align`/`width`/`valign`/`colspan` attributes are all in use); no CSS, no `<script>`, no `style` attributes.
-- All images are hosted externally (imgur, shields.io). Check any new image URL resolves before committing — a dead link is a broken profile page.
+- **Project cards:** to add, remove or change one, edit `PROJECTS` in `scripts/build_cards.rb` and run `ruby scripts/build_cards.rb`.
+  - It rewrites every SVG and the README blocks between `<!-- cards:apps|tools|themes -->` markers. Never edit those blocks by hand, and keep the markers.
+  - A pitch must fit two lines (about 39 characters each). The script raises an error if it doesn't.
+  - Commit the regenerated SVGs together with the script change.
+- **Rendering:** verify by rendering as GitHub-flavored Markdown (`gh api /markdown`). GitHub's profile renderer allows a limited HTML subset. In use: `<h1>`, `<h2>`, `<h4>`, `<p>`, `<a>`, `<img>`, `<picture>`/`<source>` (light/dark cards), `<sub>`, `<br/>`, and `align`/`width` attributes. No CSS, no `<script>`, no `style` attributes.
+- **Images:** project cards live in the repo. Everything else is hosted externally (imgur, shields.io). Check any new external image URL resolves before committing; a dead link is a broken profile page.
 - Every `<img>` gets a descriptive `alt` attribute.
 - Book cover images link to `shop.digitonx.com` product pages. Cover image and shop link must be updated together.
 - A profile-visit counter API was removed in `25d1ccb` — don't reintroduce tracking/counter badges.
